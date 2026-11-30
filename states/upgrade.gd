@@ -52,9 +52,9 @@ func animation_finished(anim_name: String):
 		monster.animation_player.play("idle")
 
 
-func Physics_Update(_delta:float):
+func Physics_Update(delta:float):
 	if got_up:
-		monster.global_position = monster.global_position.move_toward(monster.target_point, 800 * _delta)
+		monster.global_position = monster.global_position.move_toward(monster.target_point, 800 * delta)
 		
 	if monster.global_position.is_equal_approx(monster.target_point):
 		var root: Node2D = monster.get_node("root")

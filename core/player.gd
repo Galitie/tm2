@@ -2,6 +2,7 @@ extends Node
 class_name Player
 
 var monster : Monster
+var tyler
 var upgrade_panel : PlayerUpgradePanel
 var customize_panel : PlayerCustomizePanel
 var controller_port: int = -1

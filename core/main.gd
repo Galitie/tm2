@@ -277,6 +277,8 @@ func set_upgrade_mode():
 		player.monster.unzombify()
 		player.monster.state_machine.transition_state("upgradestart")
 		player.monster.move_name_upgrade()
+		if player.tyler != null:
+			player.tyler.set_state(4) #Upgrade
 	if sudden_death_speed_set:
 		sudden_death_speed_set = false
 		for player in players:
@@ -327,6 +329,8 @@ func set_fight_mode():
 		monster.move_name_fight()
 		monster.target_point = player.fight_pos
 		monster.state_machine.transition_state("fightstart")
+		if player.tyler != null:
+			player.tyler.set_state(5) #Fightmode
 	sudden_death_timer.start()
 
 
@@ -737,6 +741,7 @@ func spawn_bomb(monster):
 func spawn_tyler(monster):
 	var tyler = preload("uid://qf1fks1c7rcv").instantiate()
 	tyler.monster = monster
+	monster.player.tyler = tyler
 	tyler.global_position = monster.poop_checker.global_position
 	add_child(tyler)
 

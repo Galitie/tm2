@@ -143,7 +143,14 @@ func get_avoidance_vector() -> Vector2:
 func get_neighbor_monsters() -> Array[CharacterBody2D]:
 	var neighbors: Array[CharacterBody2D] = []
 	var mons = get_tree().get_nodes_in_group("Monster")
-
+	var tylers = get_tree().get_nodes_in_group("Tyler")
+	
+	#for tyler in tylers:
+		#if tyler.monster.current_hp > 0:
+			#var d = (tyler.global_position - monster.global_position).length()
+			#if d < avoidance_radius:
+				#neighbors.append(tyler)
+		
 	for other in mons:
 		if other != monster and other.current_hp > 0:
 			var d = (other.global_position - monster.global_position).length()

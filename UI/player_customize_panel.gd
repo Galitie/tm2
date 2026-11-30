@@ -72,6 +72,11 @@ func _physics_process(_delta):
 			button = button_array[current_user_position_in_button_array]
 			_on_button_pressed(current_user_position_in_button_array)
 		
+		if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_Y):
+			%AudioStreamPlayer.stream = menu_sfx
+			%AudioStreamPlayer.play()
+			MonsterGeneration.SetSkin(player.monster, "loki")
+		
 		if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_B):
 			%AudioStreamPlayer.stream = menu_sfx
 			%AudioStreamPlayer.play()

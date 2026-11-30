@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="MonsterPart" load_steps=4 format=3 uid="uid://dq7v87yxuvy1k"]
+[gd_resource type="Resource" script_class="MonsterPart" format=3 uid="uid://dq7v87yxuvy1k"]
 
 [ext_resource type="Script" uid="uid://cgcguylqkisf" path="res://monster/monster_connection.gd" id="1_2nsdp"]
 [ext_resource type="Script" uid="uid://bba020kqbcn8s" path="res://monster/monster_part.gd" id="2_5hvo0"]
@@ -6,11 +6,7 @@
 
 [resource]
 script = ExtResource("2_5hvo0")
-monster_type = 1
 type = 3
 texture = ExtResource("3_5hvo0")
 offset = Vector2(-10.595, -1.035)
-connections = Array[ExtResource("1_2nsdp")]([])
-hurtbox_offset = Vector2(0, 0)
-hurtbox_size = Vector2(0, 0)
 metadata/_custom_type_script = "uid://bba020kqbcn8s"

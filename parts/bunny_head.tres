@@ -39,7 +39,6 @@ metadata/_custom_type_script = "uid://cgcguylqkisf"
 
 [resource]
 script = ExtResource("1_b3st4")
-monster_type = 1
 type = 1
 texture = ExtResource("2_md67m")
 offset = Vector2(18.39, -15.195)

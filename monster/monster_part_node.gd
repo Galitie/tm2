@@ -7,6 +7,7 @@ var parent_part: MonsterPartNode
 var anim_offset: Node2D
 var sprite: Sprite2D
 
+
 func init(monster: Monster, part: MonsterPart, parent: Node2D, front_shader: Shader, back_shader: ShaderMaterial, connection: MonsterConnection = null) -> void:
 	part_ref = part
 	var prefix: String = MonsterPart.PART_TYPE.keys()[part_ref.type]
@@ -28,6 +29,7 @@ func init(monster: Monster, part: MonsterPart, parent: Node2D, front_shader: Sha
 			name += "_back"
 			show_behind_parent = true
 			sprite.material = back_shader
+			#z_index = -1
 			
 		position = connection_ref.position
 		

@@ -1,6 +1,7 @@
 extends Node
 
 @onready var back_shader: ShaderMaterial = ShaderMaterial.new()
+@onready var current_skin: String = "default"
 
 var parts: Dictionary[MonsterPart.MONSTER_TYPE, Dictionary] = {
 	MonsterPart.MONSTER_TYPE.BUNNY : {
@@ -45,6 +46,28 @@ func GetRandomPart(type: MonsterPart.PART_TYPE) -> MonsterPart:
 # TODO: Only supports one player per monster
 func GetMonsterPartsGroupName(monster: Monster) -> String:
 	return "monster%f_parts" % monster.player.controller_port
+
+
+func SetSkin(monster: Monster, skin_option : String):
+	if skin_option == "default" and current_skin != "default":
+		current_skin = "default"
+		for part: MonsterPartNode in get_tree().get_nodes_in_group(GetMonsterPartsGroupName(monster)):
+			if part.sprite.texture != null:
+				part.sprite.texture = load("parts/" + part.sprite.texture.resource_path.get_file().get_basename().trim_suffix("_2") + ".png")
+				if part.part_ref.type == MonsterPart.PART_TYPE.EAR:
+					part.sprite.offset.y = -27.42
+				if part.part_ref.type == MonsterPart.PART_TYPE.EAR and part.connection_ref.is_back:
+					part.z_index = 0
+	if skin_option == "loki" and current_skin != "loki":
+		current_skin = "loki"
+		for part: MonsterPartNode in get_tree().get_nodes_in_group(GetMonsterPartsGroupName(monster)):
+			if part.sprite.texture != null:
+				part.sprite.texture = load("parts/" + part.sprite.texture.resource_path.get_file().get_basename() + "_2.png")
+				if part.part_ref.type == MonsterPart.PART_TYPE.EAR:
+					part.sprite.offset.y = 25
+				if part.part_ref.type == MonsterPart.PART_TYPE.EAR and part.connection_ref.is_back:
+					part.z_index = -10
+	
 
 
 func RandomizeColor(monster: Monster, set_colors: Array[Color] = []) -> Array[Color]:

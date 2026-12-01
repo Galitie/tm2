@@ -6,6 +6,7 @@ var player : Player
 @onready var canvas = $canvas
 @onready var anim_player = $anim_player
 @onready var state_timer = $StateTimer
+@onready var audio = $audio
 
 enum States {IDLE, NAPPING, FOLLOWING, KNOCKED_OUT, UPGRADE, FIGHT_START}
 var keys = ["IDLE", "NAPPING", "FOLLOWING", "KNOCKED_OUT", "UPGRADE", "FIGHT_START"]
@@ -17,7 +18,7 @@ var nap_time: float = 5
 var direction
 var move_speed
 
-
+var walk_audio : String = "res://sounds/tyler_walk.ogg"
 
 func _ready():
 	add_to_group("DepthEntity")
@@ -49,6 +50,7 @@ func set_state(new_state : States) -> void:
 	if new_state != current_state:
 		anim_player.play("RESET")
 		anim_player.advance(0)
+		audio.stop()
 	current_state = new_state
 	match current_state:
 		States.IDLE:
@@ -62,6 +64,7 @@ func set_state(new_state : States) -> void:
 			state_timer.wait_time = nap_time
 			state_timer.start()
 		States.FOLLOWING:
+			play_audio(walk_audio, 15, true)
 			anim_player.play("tyler_walk")
 			state_timer.wait_time = randf_range(2,5)
 			state_timer.start()
@@ -96,3 +99,14 @@ func choose_new_state(new_state = null):
 func _on_state_timer_timeout() -> void:
 	if current_state not in [States.KNOCKED_OUT, States.UPGRADE]:
 		choose_new_state()
+
+
+func play_audio(audio_ref : String, db : float = 0.0, pitch : bool = false):
+	audio.stream = load(audio_ref)
+	audio.volume_db = db
+	if pitch:
+		audio.pitch_scale = randf_range(0.8, 1.2)
+	else:
+		audio.pitch_scale = 1
+	audio.play()
+	

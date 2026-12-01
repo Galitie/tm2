@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://cfcbh21ptnde" path="res://parts/tyler_emote_sleep_2.png" id="13_bm7hj"]
 [ext_resource type="Texture2D" uid="uid://btrc0ohtfcfca" path="res://parts/tyler_sleep_hair.png" id="13_hu4q4"]
 [ext_resource type="Texture2D" uid="uid://b3ux26pnbpdct" path="res://parts/tyler_emote_sleep_3.png" id="14_c477r"]
+[ext_resource type="AudioStream" uid="uid://b0hjmsdnar17m" path="res://sounds/tyler_walk.ogg" id="21_bm7hj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y55vr"]
 resource_local_to_scene = true
@@ -952,5 +953,9 @@ disabled = true
 [node name="StateTimer" type="Timer" parent="." unique_id=1027827541]
 wait_time = 5.0
 one_shot = true
+
+[node name="audio" type="AudioStreamPlayer2D" parent="." unique_id=1371825218]
+stream = ExtResource("21_bm7hj")
+parameters/looping = false
 
 [connection signal="timeout" from="StateTimer" to="." method="_on_state_timer_timeout"]

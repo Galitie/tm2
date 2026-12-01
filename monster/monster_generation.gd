@@ -34,7 +34,8 @@ var body_animations: Dictionary[MonsterPart.MONSTER_TYPE, AnimationLibrary] = {
 
 func _ready() -> void:
 	back_shader.shader = load("uid://3uoclq0ivabh")
-	
+
+
 func GetRandomPart(type: MonsterPart.PART_TYPE) -> MonsterPart:
 	var parts_of_type: Array[MonsterPart] = []
 	for dict: Dictionary in parts.values():
@@ -57,7 +58,7 @@ func SetSkin(monster: Monster, skin_option : String):
 				if part.part_ref.type == MonsterPart.PART_TYPE.EAR:
 					part.sprite.offset.y = -27.42
 				if part.part_ref.type == MonsterPart.PART_TYPE.EAR and part.connection_ref.is_back:
-					part.z_index = 0
+					part.sprite.visible = true
 	if skin_option == "loki" and current_skin != "loki":
 		current_skin = "loki"
 		for part: MonsterPartNode in get_tree().get_nodes_in_group(GetMonsterPartsGroupName(monster)):
@@ -66,8 +67,7 @@ func SetSkin(monster: Monster, skin_option : String):
 				if part.part_ref.type == MonsterPart.PART_TYPE.EAR:
 					part.sprite.offset.y = 25
 				if part.part_ref.type == MonsterPart.PART_TYPE.EAR and part.connection_ref.is_back:
-					part.z_index = -10
-	
+					part.sprite.visible = false
 
 
 func RandomizeColor(monster: Monster, set_colors: Array[Color] = []) -> Array[Color]:

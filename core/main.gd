@@ -785,26 +785,26 @@ func add_player_node(player_number):
 		1:
 			player_node.name = "Player1"
 			monster.player_color = Color.RED
-			player_node.customize_pos = Vector2(149,400)
+			player_node.customize_pos = Vector2(149,470)
 			player_node.upgrade_pos = Vector2(149, 560)
 			player_node.fight_pos = Vector2(252,200)
 		2:
 			player_node.name = "Player2"
 			monster.player_color = Color.BLUE
-			player_node.customize_pos = Vector2(436,400)
+			player_node.customize_pos = Vector2(436,470)
 			player_node.upgrade_pos = Vector2(436, 560)
 			player_node.fight_pos = Vector2(870,171)
 
 		3:
 			player_node.name = "Player3"
 			monster.player_color = Color.YELLOW
-			player_node.customize_pos = Vector2(720,400)
+			player_node.customize_pos = Vector2(720,470)
 			player_node.upgrade_pos = Vector2(720, 560)
 			player_node.fight_pos = Vector2(240,427)
 		4:
 			player_node.name = "Player4"
 			monster.player_color = Color.GREEN
-			player_node.customize_pos = Vector2(1000,400)
+			player_node.customize_pos = Vector2(1000,470)
 			player_node.upgrade_pos = Vector2(1000, 560)
 			player_node.fight_pos = Vector2(860,455)
 	

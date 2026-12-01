@@ -79,6 +79,55 @@ text = "Generate a new name"
 horizontal_alignment = 1
 autowrap_mode = 3
 
+[node name="Custom3" type="PanelContainer" parent="VBoxContainer" unique_id=1392876385]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_j53iu")
+
+[node name="CardInfo" type="Button" parent="VBoxContainer/Custom3" unique_id=333942679]
+layout_mode = 2
+theme = ExtResource("2_j53iu")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Custom3/CardInfo" unique_id=2069685563]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_j53iu")
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Custom3/CardInfo/MarginContainer" unique_id=1863616200]
+layout_mode = 2
+theme = ExtResource("2_j53iu")
+alignment = 1
+
+[node name="TitleDescription" type="VBoxContainer" parent="VBoxContainer/Custom3/CardInfo/MarginContainer/VBoxContainer" unique_id=1177095922]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VBoxContainer/Custom3/CardInfo/MarginContainer/VBoxContainer/TitleDescription" unique_id=1767170926]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme = ExtResource("2_j53iu")
+theme_override_colors/font_color = Color(0, 0.290196, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "CHANGE SKIN"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Description" type="Label" parent="VBoxContainer/Custom3/CardInfo/MarginContainer/VBoxContainer/TitleDescription" unique_id=1272119853]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.290196, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "SWAP FUR STYLE"
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="Custom1" type="PanelContainer" parent="VBoxContainer" unique_id=173410961]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
@@ -193,5 +242,6 @@ autowrap_mode = 3
 unique_name_in_owner = true
 
 [connection signal="pressed" from="VBoxContainer/Custom2/CardInfo" to="." method="_on_button_pressed" binds= [0]]
-[connection signal="pressed" from="VBoxContainer/Custom1/CardInfo" to="." method="_on_button_pressed" binds= [1]]
-[connection signal="pressed" from="VBoxContainer/Done/CardInfo" to="." method="_on_button_pressed" binds= [2]]
+[connection signal="pressed" from="VBoxContainer/Custom3/CardInfo" to="." method="_on_button_pressed" binds= [1]]
+[connection signal="pressed" from="VBoxContainer/Custom1/CardInfo" to="." method="_on_button_pressed" binds= [2]]
+[connection signal="pressed" from="VBoxContainer/Done/CardInfo" to="." method="_on_button_pressed" binds= [3]]

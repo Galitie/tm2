@@ -6,7 +6,7 @@ var monster_pos : Vector2
 var mon_names : Array[String] = []
 var mon_colors : Array[Array] = []
 
-@onready var button_array: Array[Node] = [$VBoxContainer/Custom2, $VBoxContainer/Custom1, $VBoxContainer/Done]
+@onready var button_array: Array[Node] = [$VBoxContainer/Custom2, $VBoxContainer/Custom3, $VBoxContainer/Custom1, $VBoxContainer/Done]
 var current_user_position_in_button_array : int = 0
 
 var new_stylebox_normal = StyleBoxFlat.new()
@@ -72,11 +72,6 @@ func _physics_process(_delta):
 			button = button_array[current_user_position_in_button_array]
 			_on_button_pressed(current_user_position_in_button_array)
 		
-		if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_Y):
-			%AudioStreamPlayer.stream = menu_sfx
-			%AudioStreamPlayer.play()
-			MonsterGeneration.SetSkin(player.monster, "loki")
-		
 		if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_B):
 			%AudioStreamPlayer.stream = menu_sfx
 			%AudioStreamPlayer.play()
@@ -107,6 +102,7 @@ func handle_bot():
 	$VBoxContainer/Title.hide()
 	$VBoxContainer/Custom1.hide()
 	$VBoxContainer/Custom2.hide()
+	$VBoxContainer/Custom3.hide()
 	waiting_for_ready_up = true
 	finished_customizing.emit(player)
 	
@@ -122,7 +118,7 @@ func handle_bot():
 
 func _on_button_pressed(button_index):
 	match button_index:
-		1:
+		2:
 			var random_color = MonsterGeneration.RandomizeColor(player.monster)
 			if mon_colors.size() < 5:
 				mon_colors.append(random_color)
@@ -138,9 +134,14 @@ func _on_button_pressed(button_index):
 				mon_names.pop_front()
 				mon_names.append(mon_name)
 				
-		2:
+		3:
 			waiting_for_ready_up = true
 			finished_customizing.emit(player)
 			new_stylebox_normal.bg_color = Color.GREEN
 			done_text.text = "Please Wait..."
 			done_description.text = "Press 'B' to go back to customizing"
+		1:
+			if MonsterGeneration.current_skin == "default":
+				MonsterGeneration.SetSkin(player.monster, "loki")
+			else:
+				MonsterGeneration.SetSkin(player.monster, "default")

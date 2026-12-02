@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://btrc0ohtfcfca" path="res://parts/tyler_sleep_hair.png" id="13_hu4q4"]
 [ext_resource type="Texture2D" uid="uid://b3ux26pnbpdct" path="res://parts/tyler_emote_sleep_3.png" id="14_c477r"]
 [ext_resource type="AudioStream" uid="uid://b0hjmsdnar17m" path="res://sounds/tyler_walk.ogg" id="21_bm7hj"]
+[ext_resource type="Texture2D" uid="uid://bmohy71eobqw" path="res://parts/tyler_body_up.png" id="21_c477r"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y55vr"]
 resource_local_to_scene = true
@@ -768,6 +769,70 @@ tracks/15/keys = {
 "values": [0, 1, 2, 3, 0, 1, 2, 3]
 }
 
+[sub_resource type="Animation" id="Animation_xpttw"]
+resource_name = "tyler_throw"
+length = 1.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BODY/HEAD/HEAD_anim_offset:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06797734, 0.17802525, 0.3, 0.36797735, 0.47802526, 0.6, 0.66797733, 0.77802527, 0.90000004, 0.9679774, 1.0456452, 1.1490811, 1.2333333),
+"transitions": PackedFloat32Array(1, 5.6568513, 0.35355353, 1, 5.6568513, 0.35355353, 1, 5.6568513, 0.35355353, 1, 5.6568513, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 2), Vector2(0, 0), Vector2(0, 0), Vector2(0, 2), Vector2(0, 0), Vector2(0, 0), Vector2(0, 2), Vector2(0, 0), Vector2(0, 0), Vector2(0, 2), Vector2(0, 10), Vector2(0, 5), Vector2(0, 10)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BODY/HEAD/HEAD_anim_offset/GLASSES/GLASSES_anim_offset:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13224189, 0.25624022, 0.3, 0.43224192, 0.5562402, 0.6, 0.7322419, 0.8562403, 0.90000004, 1.1082734, 1.1879388),
+"transitions": PackedFloat32Array(1, 4.756828, 3.1383345, 1, 4.756828, 3.1383345, 1, 4.756828, 3.1383345, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 3), Vector2(0, -3), Vector2(0, 0), Vector2(0, 3), Vector2(0, -3), Vector2(0, 0), Vector2(0, 3), Vector2(0, -3), Vector2(0, 0), Vector2(0, 5), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BODY/HEAD/HEAD_anim_offset/HAIR/HAIR_anim_offset:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.13496114, 0.2589595, 0.3, 0.43496114, 0.5589595, 0.6, 0.73496115, 0.85895956, 0.90000004, 1.1138779),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 2), Vector2(0, -2), Vector2(0, 0), Vector2(0, 2), Vector2(0, -2), Vector2(0, 0), Vector2(0, 2), Vector2(0, -2), Vector2(0, 0), Vector2(0, 2)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BODY/ARMS/ARMS_anim_offset:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.06888376, 0.131839, 0.19434083, 0.3, 0.3688838, 0.49434084, 0.6, 0.6688838, 0.79434085, 0.90000004, 0.999415),
+"transitions": PackedFloat32Array(1, 0.3186402, 1, 3.1383362, 1, 0.3186402, 3.1383362, 1, 0.3186402, 3.1383362, 1, 0.3186402),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -5), Vector2(0, -10), Vector2(0, -10), Vector2(0, -8), Vector2(0, -10), Vector2(0, -10), Vector2(0, -8), Vector2(0, -10), Vector2(0, -8), Vector2(0, -10), Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BODY/ARMS/ARMS_anim_offset/sprite:texture")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.003671527, 0.06878107, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_m2bw5"), ExtResource("21_c477r"), ExtResource("2_m2bw5")]
+}
+
 [sub_resource type="Animation" id="Animation_sqkop"]
 resource_name = "tyler_walk"
 length = 0.25
@@ -839,6 +904,7 @@ _data = {
 &"tyler_idle": SubResource("Animation_xf5tq"),
 &"tyler_knocked_out": SubResource("Animation_3bxml"),
 &"tyler_sleep": SubResource("Animation_d88n7"),
+&"tyler_throw": SubResource("Animation_xpttw"),
 &"tyler_walk": SubResource("Animation_sqkop")
 }
 
@@ -958,6 +1024,6 @@ stream = ExtResource("21_bm7hj")
 parameters/looping = false
 
 [node name="throw_position" type="Marker2D" parent="." unique_id=217564195]
-position = Vector2(0, -86)
+position = Vector2(0, -70)
 
 [connection signal="timeout" from="StateTimer" to="." method="_on_state_timer_timeout"]

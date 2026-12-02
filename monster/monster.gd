@@ -13,7 +13,7 @@ var damage_received_mult: float = 1.0
 var damage_dealt_mult: float = 1.0
 var thorns : bool = false
 var poisoned : bool = false
-enum attack_type {NONE, MONSTER, BOMB, PROJECTILE, THORN, SLIME, POISON}
+enum attack_type {NONE, MONSTER, BOMB, PROJECTILE, THORN, SLIME, POISON, THROWN}
 var current_state : String
 
 var mon_name : String
@@ -125,7 +125,6 @@ func _on_hurtbox_area_entered(area):
 	var attacker: Node
 	if area != hitbox:
 		current_state = state_machine.current_state.name.to_lower()
-
 		if current_state.contains("block"):
 			attacker = area.get_parent().get_parent()
 			if area.is_in_group("Attack"):
@@ -220,6 +219,9 @@ func take_damage(attacker = null, current_state : String = "", ignore_crit: bool
 		damage = round(attacker.base_damage * (attacker.crit_multiplier if critted else 1.0) * attacker.damage_dealt_mult * damage_received_mult) + random_modifier 
 		if damage == 0:
 			damage = 1
+		modify_hp(-damage)
+	elif type == attack_type.THROWN:
+		damage = floori(current_hp / 2)
 		modify_hp(-damage)
 	elif type == attack_type.THORN:
 		if attacker != self:

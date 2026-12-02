@@ -104,7 +104,8 @@ func set_state(new_state : States) -> void:
 		States.THROWING:
 			velocity = Vector2.ZERO
 			if target_mon.current_hp > 0:
-				print("I'm throwing!")
+				anim_player.play("tyler_throw")
+				await anim_player.animation_finished
 				choose_new_state()
 			else:
 				choose_new_state()
@@ -133,8 +134,6 @@ func play_audio(audio_ref : String, db : float = 0.0, pitch : bool = false):
 		audio.pitch_scale = 1
 	audio.play()
 
-
-# throw the target / cause damage (50% of health)
 
 func select_target() -> void:
 	var targetable_monsters = _get_targetable_monsters()

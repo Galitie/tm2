@@ -2,20 +2,37 @@ extends State
 class_name BeingThrown
 
 var monster: CharacterBody2D
-
+var throw = false
+var hit_ground = false
 
 
 func Enter():
 	monster.velocity = Vector2.ZERO
-	get_tree().create_tween().tween_property( monster, "rotation_degrees", 180, .25)
-	monster.global_position = monster.tyler_position.throw_position.global_position
 	monster.animation_player.play("idle")
-	
+	get_tree().create_tween().tween_property(monster, "rotation_degrees", 180, .50)
+	get_tree().create_tween().tween_property(monster, "global_position", monster.tyler_position.throw_position.global_position, .50)
+	await get_tree().create_timer(1).timeout
+	throw = true
+	await get_tree().create_timer(1.5).timeout
+	throw = false
+	hit_ground = true
+
+
 func Update(delta:float):
-	monster.global_position = monster.tyler_position.throw_position.global_position
-	#if monster.sent_flying:
-		#monster.global_position += Vector2(monster.knockback, -1.0) * 2000.0 * delta
+	if throw:
+		monster.global_position += Vector2((monster.global_position - monster.tyler_position.position).normalized().x, -1.0) * 500 * delta
+		monster.rotation += 10.0 * delta
+	if hit_ground:
+		monster.global_rotation = 0
+		monster.global_rotation_degrees = 0
+		hit_ground = false
+		monster.take_damage(null, "" , true, monster.attack_type.THROWN)
 
 
+func Exit():
+	monster.global_rotation = 0
+	monster.global_rotation_degrees = 0
+	monster.velocity = Vector2.ZERO
+	
 func animation_finished(anim_name: String) -> void:
 	pass

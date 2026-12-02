@@ -21,6 +21,7 @@ func Enter():
 		get_tree().create_tween().tween_method(func(value): monster.root.material.set_shader_parameter("alpha", value), 1.0, 0.5, 1.0)
 		monster.root.material.set_shader_parameter("outer_color", Color.TRANSPARENT)
 
+
 func Update(delta:float):
 	if monster.sent_flying:
 		monster.rotation += 50.0 * delta

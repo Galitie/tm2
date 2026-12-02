@@ -64,6 +64,7 @@ var attacked : bool = false
 
 var sent_flying: bool = false
 var knockback: float
+var tyler_position
 
 var debug_mode : bool
 @export var pre_loaded_cards : Array[Resource]
@@ -576,3 +577,7 @@ func _on_poison_timer_timeout() -> void:
 	if poisoned:
 		take_damage(null, current_state, true, attack_type.POISON)
 		
+
+func _on_throwing_mon(attacker_tyler):
+	tyler_position = attacker_tyler
+	state_machine.transition_state("beingthrown")

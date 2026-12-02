@@ -98,6 +98,10 @@ size = Vector2(68, 71.405)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e6eiw"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1o7kg"]
+radius = 27.0
+height = 66.0
+
 [sub_resource type="Animation" id="Animation_sfiuk"]
 length = 0.001
 tracks/0/type = "value"
@@ -838,10 +842,6 @@ _data = {
 &"tyler_walk": SubResource("Animation_sqkop")
 }
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1o7kg"]
-radius = 27.0
-height = 66.0
-
 [node name="tyler" type="CharacterBody2D" unique_id=458919185 groups=["Tyler"]]
 motion_mode = 1
 wall_min_slide_angle = 0.017453292
@@ -939,13 +939,7 @@ visible = false
 shape = SubResource("RectangleShape2D_e6eiw")
 disabled = true
 
-[node name="anim_player" type="AnimationPlayer" parent="." unique_id=555405592]
-root_node = NodePath("../canvas")
-libraries/ = SubResource("AnimationLibrary_sfiuk")
-autoplay = &"RESET"
-
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1253550565]
-visible = false
 position = Vector2(0, -3)
 shape = SubResource("CapsuleShape2D_1o7kg")
 disabled = true
@@ -954,8 +948,16 @@ disabled = true
 wait_time = 5.0
 one_shot = true
 
+[node name="anim_player" type="AnimationPlayer" parent="." unique_id=555405592]
+root_node = NodePath("../canvas")
+libraries/ = SubResource("AnimationLibrary_sfiuk")
+autoplay = &"RESET"
+
 [node name="audio" type="AudioStreamPlayer2D" parent="." unique_id=1371825218]
 stream = ExtResource("21_bm7hj")
 parameters/looping = false
+
+[node name="throw_position" type="Marker2D" parent="." unique_id=217564195]
+position = Vector2(0, -86)
 
 [connection signal="timeout" from="StateTimer" to="." method="_on_state_timer_timeout"]

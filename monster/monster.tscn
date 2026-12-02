@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://sdvxhlxs2o0s" path="res://monster/monster.gd" id="1_ni8ke"]
 [ext_resource type="Shader" uid="uid://7bo6dltlcqry" path="res://monster/outline.gdshader" id="2_5105l"]
 [ext_resource type="Texture2D" uid="uid://cg3oo6qo0whi0" path="res://parts/bee_hat.png" id="2_fhc63"]
+[ext_resource type="Resource" uid="uid://bmuty588j22o" path="res://card/cards/summon_1.tres" id="2_h012d"]
 [ext_resource type="Texture2D" uid="uid://cmmlllxluu8y7" path="res://effects/rainbow.png" id="3_6bokv"]
+[ext_resource type="Resource" uid="uid://x0mer8kjvw13" path="res://card/cards/summon_2.tres" id="3_7e1w5"]
 [ext_resource type="Texture2D" uid="uid://c73ac2auwuwbw" path="res://effects/thorn_aura.png" id="3_hqfdu"]
+[ext_resource type="Resource" uid="uid://dvfm8tscy0mbu" path="res://card/cards/final_summon.tres" id="4_7e1w5"]
 [ext_resource type="Texture2D" uid="uid://d2lgutubkr8my" path="res://effects/block_broken.png" id="5_6bokv"]
 [ext_resource type="Texture2D" uid="uid://dwju22mna82p" path="res://effects/block_broken2.png" id="6_xeefn"]
 [ext_resource type="Script" uid="uid://dqxdicc1n2yxv" path="res://states/zombie.gd" id="7_3x5v3"]
@@ -37,6 +40,7 @@
 [ext_resource type="Script" uid="uid://ba7gh8a7p08qu" path="res://states/fight_start.gd" id="28_hqfdu"]
 [ext_resource type="Script" uid="uid://bkltgssabl5ti" path="res://states/win.gd" id="28_j2wpd"]
 [ext_resource type="Script" uid="uid://cgu2kercj8fnr" path="res://states/lose.gd" id="29_ydc0v"]
+[ext_resource type="Script" uid="uid://biqt2epgkvbft" path="res://monster/being_thrown.gd" id="36_y2y6q"]
 [ext_resource type="AudioStream" uid="uid://cten5ge2t2ay0" path="res://sounds/Iwanttobewithyou.ogg" id="38_s4r8n"]
 
 [sub_resource type="Curve" id="Curve_j2wpd"]
@@ -315,6 +319,7 @@ y_sort_enabled = true
 motion_mode = 1
 wall_min_slide_angle = 0.0174533
 script = ExtResource("1_ni8ke")
+pre_loaded_cards = Array[Resource]([ExtResource("2_h012d"), ExtResource("3_7e1w5"), ExtResource("4_7e1w5")])
 
 [node name="WinnerParticles" type="GPUParticles2D" parent="." unique_id=110618256]
 emitting = false
@@ -451,6 +456,9 @@ script = ExtResource("28_j2wpd")
 
 [node name="Lose" type="Node" parent="StateMachine" unique_id=2139118596]
 script = ExtResource("29_ydc0v")
+
+[node name="BeingThrown" type="Node" parent="StateMachine" unique_id=226345797]
+script = ExtResource("36_y2y6q")
 
 [node name="HPBar" type="TextureProgressBar" parent="." unique_id=565407844]
 unique_name_in_owner = true

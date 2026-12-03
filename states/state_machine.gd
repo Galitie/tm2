@@ -58,7 +58,7 @@ func transition_state(new_state_name):
 	var new_state = states.get(new_state_name.to_lower())
 	if !new_state:
 		return
-	current_state.Exit()
+	await current_state.Exit()
 	current_state = new_state
 	current_state.Enter()
 	if monster.debug_mode:

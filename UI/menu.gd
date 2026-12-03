@@ -24,6 +24,8 @@ func _ready():
 	current_user_position_in_human_button_array = 0
 	create_stylebox()
 	input_paused = true
+	await get_tree().create_timer(2.25).timeout
+	$DLC/AnimationPlayer.play("DLC")
 
 
 func _physics_process(_delta):

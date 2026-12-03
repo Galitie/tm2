@@ -51,6 +51,7 @@ func _physics_process(_delta: float) -> void:
 		if direction.length() > 50 and target_mon.current_hp > 0:
 			velocity = direction.normalized() * move_speed
 		elif !target_mon.state_machine.current_state.name.to_lower().contains("block"):
+			state_timer.stop()
 			choose_new_state(States.THROWING)
 			target_mon._on_throwing_mon(self)
 	move_and_slide()
@@ -101,6 +102,8 @@ func set_state(new_state : States) -> void:
 		States.CHASING:
 			select_target()
 			anim_player.play("tyler_walk")
+			state_timer.wait_time = 3
+			state_timer.start()
 		States.THROWING:
 			velocity = Vector2.ZERO
 			if target_mon.current_hp > 0:

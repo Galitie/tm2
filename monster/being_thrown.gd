@@ -14,6 +14,7 @@ func Enter():
 	await get_tree().create_timer(1).timeout
 	throw = true
 	await get_tree().create_timer(1.5).timeout
+	Controller.Vibrate(monster.player.controller_port, 1, 1, .50)
 	throw = false
 	hit_ground = true
 
@@ -32,6 +33,10 @@ func Update(delta:float):
 func Exit():
 	monster.global_rotation = 0
 	monster.global_rotation_degrees = 0
+	var root: Node2D = monster.get_node("root")
+	var s: Vector2 = root.scale
+	s.x = abs(s.x)
+	root.scale = s
 	monster.velocity = Vector2.ZERO
 	
 func animation_finished(anim_name: String) -> void:

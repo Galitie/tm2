@@ -4,13 +4,15 @@
 [ext_resource type="Resource" uid="uid://dwr1m22xovgyu" path="res://parts/dino_hat.tres" id="2_3ha4m"]
 [ext_resource type="Resource" uid="uid://b3am62ug37kk3" path="res://parts/dino_body.tres" id="3_bon4d"]
 [ext_resource type="Script" uid="uid://bfco2om6esxdu" path="res://card/card_info.gd" id="4_c1pj2"]
+[ext_resource type="Resource" uid="uid://bttbvreajh4hc" path="res://card/cards/poison_blood3.tres" id="5_3ha4m"]
 
 [resource]
 script = ExtResource("4_c1pj2")
-card_name = "MAMA MIA"
-description = "DOUBLE the POISON effect"
+card_name = "SEPTICEMIA"
+description = "Add an additional stack of POISON with your shitty blood to BITE-y enemies"
 Type = "immediate"
 state_id = "poison_more"
 unique = true
 locked = true
 parts_and_acc = Array[ExtResource("1_0nux2")]([ExtResource("2_3ha4m"), ExtResource("3_bon4d")])
+unlocked_cards = Array[ExtResource("4_c1pj2")]([ExtResource("5_3ha4m")])

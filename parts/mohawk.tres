@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MonsterPart" format=3 uid="uid://e53m0cnuf3q"]
+
+[ext_resource type="Script" uid="uid://cgcguylqkisf" path="res://monster/monster_connection.gd" id="1_6j0h5"]
+[ext_resource type="Script" uid="uid://bba020kqbcn8s" path="res://monster/monster_part.gd" id="2_2gsny"]
+[ext_resource type="Texture2D" uid="uid://yve4ly3y4ujx" path="res://parts/mohawk.png" id="3_6j0h5"]
+
+[resource]
+script = ExtResource("2_2gsny")
+type = 8
+texture = ExtResource("3_6j0h5")
+offset = Vector2(0, -10)
+is_accessory = true
+metadata/_custom_type_script = "uid://bba020kqbcn8s"

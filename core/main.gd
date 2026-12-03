@@ -568,6 +568,8 @@ func apply_card_resource_effects(card_resource : Resource, player):
 				player.poison = true
 			"poison_more":
 				player.poison_more = true
+			"poison_blood_3":
+				player.poison_blood_3 = true
 			"summon_1":
 				player.has_summon_1 = true
 			"summon_2":

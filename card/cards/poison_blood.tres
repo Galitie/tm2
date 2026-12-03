@@ -9,7 +9,7 @@
 [resource]
 script = ExtResource("4_dlced")
 card_name = "BLOODY MARY"
-description = "If BITTEN by an ENEMY who can HEAL, POISON them and do some DMG back"
+description = "If BITTEN by an ENEMY who can HEAL, POISON them and do some DMG over time"
 Type = "immediate"
 state_id = "poison"
 unique = true

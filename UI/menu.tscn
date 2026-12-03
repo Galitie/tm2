@@ -95,9 +95,9 @@ tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0, 1.1762469, 1.2095802, 1.3760779, 1.4343646, 1.5231824),
-"transitions": PackedFloat32Array(1, 1, 0.29730183, 5.8563466, 1, 1),
+"transitions": PackedFloat32Array(1, 1, 0.29730183, 5.8563466, 2.5491211, 0.3415101),
 "update": 0,
-"values": [Vector2(1.8333334, 1.8333334), Vector2(1.8333334, 1.8333334), Vector2(1.8333334, 1.8333334), Vector2(0.75, 0.75), Vector2(0.8, 0.8), Vector2(0.75, 0.75)]
+"values": [Vector2(1.8333334, 1.8333334), Vector2(1.8333334, 1.8333334), Vector2(2, 2), Vector2(0.75, 0.75), Vector2(0.8, 0.8), Vector2(0.75, 0.75)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -106,7 +106,7 @@ tracks/6/path = NodePath("DLC/AudioStreamPlayer2D:playing")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0.18498473, 0.46517932, 1.4169362),
+"times": PackedFloat32Array(0.18498473, 0.46517932, 1.3603526),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, true, true]
@@ -746,7 +746,7 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 42
 text = "Loading Game..."
 
-[node name="DLC" type="Node" parent="." unique_id=439944956]
+[node name="DLC" type="Node2D" parent="." unique_id=2106398236]
 
 [node name="Sunglasses1" type="Sprite2D" parent="DLC" unique_id=261539226]
 position = Vector2(305, -64)

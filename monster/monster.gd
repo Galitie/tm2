@@ -13,6 +13,7 @@ var damage_received_mult: float = 1.0
 var damage_dealt_mult: float = 1.0
 var thorns : bool = false
 var poisoned : bool = false
+var poison_stack : int = 0
 enum attack_type {NONE, MONSTER, BOMB, PROJECTILE, THORN, SLIME, POISON, THROWN}
 var current_state : String
 
@@ -36,10 +37,12 @@ var player : Player
 @onready var poop_checker = $root/PoopChecker
 @onready var body_collision = $body_collision
 @onready var slime_timer = $SlimeTimer
+@onready var poison_timer = $PoisonTimer
 @onready var audio_player = $AudioStreamPlayer
 @onready var aura = $aura
 @onready var winner_particles = $WinnerParticles
 @onready var rainbow_particles = %RainbowEffect
+@onready var poison_particles = $PoisonParticles
 var rainbow_tween : Tween
 var rainbow_colors = [
 	Color("ff0e1b"), # Red
@@ -206,8 +209,13 @@ func take_damage(attacker = null, current_state : String = "", ignore_crit: bool
 						heal_effect(attacker, .10, "HP HEAL")
 					else:
 						heal_effect(attacker, .05, "HP HEAL")
-				if player.poison:
-					attacker.get_poisoned()
+				if player.poison and !player.poison_more and !player.poison_blood_3:
+					attacker.poison_stack = 1
+				if player.poison_more and !player.poison_blood_3:
+					attacker.poison_stack = 2
+				if player.poison_blood_3:
+					attacker.poison_stack = 3
+				attacker.get_poisoned()
 		#TODO: Currently a bug that if someone else is doing a mirror block
 		# but I have thorns, I am thorning myself over my own attack!
 		if thorns:
@@ -234,11 +242,7 @@ func take_damage(attacker = null, current_state : String = "", ignore_crit: bool
 		if attacker != self:
 			mod_monster(Color("6bff7d"))
 			get_tree().create_tween().tween_method(mod_monster, Color("6bff7d"), mod_color, 1).set_trans(Tween.TRANS_CUBIC)
-			if player.poison_more:
-				damage = 2
-			damage = 1
 			mod_text = " POISON"
-			modify_hp(-damage)
 	elif type == attack_type.BOMB:
 		if attacker != null:
 			if player.bomb_no_damage and attacker == self:
@@ -574,10 +578,12 @@ func get_poisoned():
 	if !poisoned:
 		poisoned = true
 	$PoisonTimer.start()
+	poison_particles.emitting = true
+
 
 func _on_poison_timer_timeout() -> void:
 	if poisoned:
-		take_damage(null, current_state, true, attack_type.POISON)
+		take_damage(null, current_state, true, attack_type.POISON, poison_stack)
 		
 
 func _on_throwing_mon(attacker_tyler):

@@ -35,6 +35,7 @@ func _physics_process(_delta):
 		%AudioStreamPlayer.play()
 		$TextureRect.hide()
 		input_paused = false
+		$DLC.visible = false
 	
 	if input_paused:
 		return

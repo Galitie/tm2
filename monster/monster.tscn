@@ -3,12 +3,10 @@
 [ext_resource type="Script" uid="uid://sdvxhlxs2o0s" path="res://monster/monster.gd" id="1_ni8ke"]
 [ext_resource type="Shader" uid="uid://7bo6dltlcqry" path="res://monster/outline.gdshader" id="2_5105l"]
 [ext_resource type="Texture2D" uid="uid://cg3oo6qo0whi0" path="res://parts/bee_hat.png" id="2_fhc63"]
-[ext_resource type="Resource" uid="uid://bmuty588j22o" path="res://card/cards/summon_1.tres" id="2_h012d"]
 [ext_resource type="Texture2D" uid="uid://cmmlllxluu8y7" path="res://effects/rainbow.png" id="3_6bokv"]
-[ext_resource type="Resource" uid="uid://x0mer8kjvw13" path="res://card/cards/summon_2.tres" id="3_7e1w5"]
 [ext_resource type="Texture2D" uid="uid://c73ac2auwuwbw" path="res://effects/thorn_aura.png" id="3_hqfdu"]
-[ext_resource type="Resource" uid="uid://dvfm8tscy0mbu" path="res://card/cards/final_summon.tres" id="4_7e1w5"]
 [ext_resource type="Texture2D" uid="uid://d2lgutubkr8my" path="res://effects/block_broken.png" id="5_6bokv"]
+[ext_resource type="Texture2D" uid="uid://vee67dvqckak" path="res://effects/farts.png" id="6_af4m0"]
 [ext_resource type="Texture2D" uid="uid://dwju22mna82p" path="res://effects/block_broken2.png" id="6_xeefn"]
 [ext_resource type="Script" uid="uid://dqxdicc1n2yxv" path="res://states/zombie.gd" id="7_3x5v3"]
 [ext_resource type="Script" uid="uid://cf6ii5kxgqg8h" path="res://states/getupand_wander.gd" id="8_14274"]
@@ -49,6 +47,28 @@ point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_ydc0v"]
 curve = SubResource("Curve_j2wpd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u5la2"]
+lifetime_randomness = 0.12
+emission_shape = 3
+emission_box_extents = Vector3(20, 20, 1)
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(1, 1, 0)
+spread = 180.0
+initial_velocity_max = 10.0
+angular_velocity_min = -720.0
+angular_velocity_max = 719.99994
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = 29.999977
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 31.439997
+damping_max = 13.137001
+scale_max = 3.5
+alpha_curve = SubResource("CurveTexture_ydc0v")
+hue_variation_min = -0.14000002
+hue_variation_max = 0.089999974
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ylcih"]
 particle_flag_disable_z = true
@@ -319,7 +339,14 @@ y_sort_enabled = true
 motion_mode = 1
 wall_min_slide_angle = 0.0174533
 script = ExtResource("1_ni8ke")
-pre_loaded_cards = Array[Resource]([ExtResource("2_h012d"), ExtResource("3_7e1w5"), ExtResource("4_7e1w5")])
+
+[node name="PoisonParticles" type="GPUParticles2D" parent="." unique_id=1134642301]
+emitting = false
+amount = 7
+texture = ExtResource("6_af4m0")
+lifetime = 3.0
+randomness = 0.08
+process_material = SubResource("ParticleProcessMaterial_u5la2")
 
 [node name="WinnerParticles" type="GPUParticles2D" parent="." unique_id=110618256]
 emitting = false
@@ -377,7 +404,7 @@ texture = ExtResource("3_hqfdu")
 [node name="effect" type="Sprite2D" parent="." unique_id=1001557718]
 z_index = 997
 position = Vector2(0, -15)
-texture = ExtResource("6_xeefn")
+texture = ExtResource("5_6bokv")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="effect" unique_id=545723094]
 libraries/ = SubResource("AnimationLibrary_h012d")

@@ -6,7 +6,7 @@ var current_user_position_in_human_button_array : int = 0
 var bot_button_array: Array[Node]
 var current_user_position_in_bot_button_array : int = 0
 
-@onready var round_button_array: Array[Node] = [$"MarginContainer/RoundMenu/VBoxContainer/1", $"MarginContainer/RoundMenu/VBoxContainer/2", $"MarginContainer/RoundMenu/VBoxContainer/3"]
+@onready var round_button_array: Array[Node] = [$"MarginContainer/RoundMenu/VBoxContainer/1", $"MarginContainer/RoundMenu/VBoxContainer/2", $"MarginContainer/RoundMenu/VBoxContainer/3", $"MarginContainer/RoundMenu/VBoxContainer/4" ]
 var current_user_position_in_round_button_array : int = 0
 
 var new_stylebox_normal = StyleBoxFlat.new()
@@ -200,6 +200,8 @@ func _on_button_pressed(button_index):
 				Globals.game_length = 5
 			2:
 				Globals.game_length = 10
+			3:
+				Globals.game_length = 15
 		input_paused = false
 		$MarginContainer/RoundMenu.hide()
 		$Loading.show()

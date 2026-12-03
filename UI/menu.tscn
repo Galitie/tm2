@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://b33tm1k4t2iyi" path="res://UI/sunglasses_dlc.png" id="6_dhncy"]
 [ext_resource type="Texture2D" uid="uid://w4h324wkgs1t" path="res://UI/DLC_Stamp.png" id="7_cvc1e"]
 [ext_resource type="AudioStream" uid="uid://o81tlwdlwbgw" path="res://sounds/stamp.ogg" id="8_re817"]
+[ext_resource type="AudioStream" uid="uid://c1a7m2b7wun56" path="res://sounds/woosh.ogg" id="9_cvc1e"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dte3n"]
 animations = [{
@@ -105,10 +106,22 @@ tracks/6/path = NodePath("DLC/AudioStreamPlayer2D:playing")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(1.4169362),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.18498473, 0.46517932, 1.4169362),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [true]
+"values": [true, true, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("DLC/AudioStreamPlayer2D:stream")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.7268811, 0.79434615),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("9_cvc1e"), ExtResource("9_cvc1e"), ExtResource("8_re817")]
 }
 
 [sub_resource type="Animation" id="Animation_wcfn6"]
@@ -196,6 +209,18 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("DLC/AudioStreamPlayer2D:stream")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("8_re817")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vso1l"]
@@ -740,6 +765,7 @@ texture = ExtResource("7_cvc1e")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="DLC" unique_id=1221496017]
 stream = ExtResource("8_re817")
+volume_db = 10.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="DLC" unique_id=575364232]
 root_node = NodePath("../..")

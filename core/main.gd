@@ -116,7 +116,7 @@ func pause_game(length: float = 0.0) -> void:
 func freeze_frame(monster: Monster) -> void:
 	Globals.game.camera.global_position = monster.global_position
 	Globals.game.camera.zoom = Vector2(2.0, 2.0)
-	Globals.game.pause_game(1.25)
+	Globals.game.pause_game(1.50)
 	camera_tracking = false
 	await get_tree().create_tween().tween_property(camera, "zoom", Vector2(0.8, 0.8), 0.1).finished
 	await get_tree().create_timer(0.5).timeout
@@ -146,6 +146,8 @@ func set_up_game():
 		player.player_state = Globals.player_states[counter]
 		counter += 1
 	
+	if Globals.stage_selected == Globals.STAGE_OPTIONS.UNDERDARK:
+		$Background.texture = load("res://stages/underdark.png")
 	$Camera2D/CanvasLayer/CustomizeMenu.set_customize_panels(players)
 	upgrade_menu.set_upgrade_panels(players)
 	$PauseTimer.timeout.connect(_unpause)

@@ -13,7 +13,7 @@ var damage_received_mult: float = 1.0
 var damage_dealt_mult: float = 1.0
 var thorns : bool = false
 var poisoned : bool = false
-var poison_stack : int = 0
+var poison_stack : int = 1
 enum attack_type {NONE, MONSTER, BOMB, PROJECTILE, THORN, SLIME, POISON, THROWN}
 var current_state : String
 
@@ -239,10 +239,9 @@ func take_damage(attacker = null, current_state : String = "", ignore_crit: bool
 			modify_hp(-damage)
 			thorn_effect()	
 	elif type == attack_type.POISON:
-		if attacker != self:
-			mod_monster(Color("6bff7d"))
-			get_tree().create_tween().tween_method(mod_monster, Color("6bff7d"), mod_color, 1).set_trans(Tween.TRANS_CUBIC)
-			mod_text = " POISON"
+		mod_monster(Color("6bff7d"))
+		get_tree().create_tween().tween_method(mod_monster, Color("6bff7d"), mod_color, 1).set_trans(Tween.TRANS_CUBIC)
+		mod_text = " POISON"
 	elif type == attack_type.BOMB:
 		if attacker != null:
 			if player.bomb_no_damage and attacker == self:

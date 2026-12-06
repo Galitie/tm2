@@ -4,6 +4,8 @@ var is_sudden_death_mode : bool = false
 var debug_mode : bool = false
 var player_states : Array[Player.PlayerState] = [Player.PlayerState.NONE, Player.PlayerState.NONE, Player.PlayerState.NONE, Player.PlayerState.NONE]
 var game_length : int = -1
+enum STAGE_OPTIONS {DEFAULT, UNDERDARK}
+var stage_selected: STAGE_OPTIONS = STAGE_OPTIONS.DEFAULT
 
 
 func get_window_size_diff() -> float:

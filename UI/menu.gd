@@ -9,6 +9,9 @@ var current_user_position_in_bot_button_array : int = 0
 @onready var round_button_array: Array[Node] = [$"MarginContainer/RoundMenu/VBoxContainer/1", $"MarginContainer/RoundMenu/VBoxContainer/2", $"MarginContainer/RoundMenu/VBoxContainer/3", $"MarginContainer/RoundMenu/VBoxContainer/4" ]
 var current_user_position_in_round_button_array : int = 0
 
+@onready var stage_button_array: Array[Node] = [$"MarginContainer/StageMenu/VBoxContainer/1", $"MarginContainer/StageMenu/VBoxContainer/2"]
+var current_user_position_in_stage_button_array : int = 0
+
 var new_stylebox_normal = StyleBoxFlat.new()
 var input_paused : bool = false
 var started = false
@@ -16,6 +19,7 @@ var started = false
 var human_players_selected : bool = false
 var bot_players_selected : bool = false
 var rounds_selected : bool = false
+var stage_selected : bool = false
 
 var menu_sfx = load("uid://cna6kybw6lt4g")
 
@@ -36,6 +40,7 @@ func _physics_process(_delta):
 		$TextureRect.hide()
 		input_paused = false
 		$DLC.visible = false
+		$DLC/AnimationPlayer.stop()
 	
 	if input_paused:
 		return
@@ -67,6 +72,7 @@ func _physics_process(_delta):
 			%AudioStreamPlayer.play()
 			button = human_button_array[current_user_position_in_human_button_array]
 			_on_button_pressed(current_user_position_in_human_button_array)
+	
 	elif !bot_players_selected:
 		var button = bot_button_array[current_user_position_in_bot_button_array]
 		if current_user_position_in_bot_button_array == 0:
@@ -94,7 +100,7 @@ func _physics_process(_delta):
 			if button.get_child(0).disabled == false:
 				_on_button_pressed(current_user_position_in_bot_button_array)
 	
-	elif human_players_selected and bot_players_selected:
+	elif human_players_selected and bot_players_selected and !rounds_selected:
 		var button = round_button_array[current_user_position_in_round_button_array]
 
 		if current_user_position_in_round_button_array == 0:
@@ -120,7 +126,33 @@ func _physics_process(_delta):
 			%AudioStreamPlayer.play()
 			button = round_button_array[current_user_position_in_round_button_array]
 			_on_button_pressed(current_user_position_in_round_button_array)
-		
+	
+	elif human_players_selected and bot_players_selected and rounds_selected:
+		var button = stage_button_array[current_user_position_in_stage_button_array]
+
+		if current_user_position_in_stage_button_array == 0:
+			button.add_theme_stylebox_override("panel", new_stylebox_normal)
+
+		if Controller.IsButtonJustPressed(0, JOY_BUTTON_DPAD_DOWN) || Controller.IsButtonJustPressed(0, JOY_BUTTON_DPAD_UP):
+			%AudioStreamPlayer.stream = menu_sfx
+			%AudioStreamPlayer.play()
+			current_user_position_in_stage_button_array += dpad_vertical_input
+			if current_user_position_in_stage_button_array <= -1:
+				current_user_position_in_stage_button_array = stage_button_array.size() - 1
+			if current_user_position_in_stage_button_array >= stage_button_array.size():
+				current_user_position_in_stage_button_array = 0
+
+			button = stage_button_array[current_user_position_in_stage_button_array]
+			button.add_theme_stylebox_override("panel", new_stylebox_normal)
+			for other_button in stage_button_array:
+				if other_button != button:
+					other_button.remove_theme_stylebox_override("panel")
+			
+		if Controller.IsButtonJustPressed(0, JOY_BUTTON_A):
+			%AudioStreamPlayer.stream = menu_sfx
+			%AudioStreamPlayer.play()
+			button = stage_button_array[current_user_position_in_stage_button_array]
+			_on_button_pressed(current_user_position_in_stage_button_array)
 		
 
 func create_stylebox():
@@ -203,11 +235,24 @@ func _on_button_pressed(button_index):
 			3:
 				Globals.game_length = 15
 		input_paused = false
+		rounds_selected = true
 		$MarginContainer/RoundMenu.hide()
+		$MarginContainer/StageMenu.show()
+	
+	elif human_players_selected and bot_players_selected and rounds_selected and !stage_selected:
+		input_paused = true
+		stage_selected = true
+		match button_index:
+			0:
+				Globals.stage_selected = Globals.STAGE_OPTIONS.DEFAULT
+			1:
+				Globals.stage_selected = Globals.STAGE_OPTIONS.UNDERDARK
+		input_paused = false
+		$MarginContainer/StageMenu.hide()
 		$Loading.show()
 		await get_tree().create_timer(.15).timeout
 	
-	if human_players_selected and bot_players_selected and rounds_selected:
+	if human_players_selected and bot_players_selected and rounds_selected and stage_selected:
 		input_paused = true
 		Globals.game.set_up_game()
 		$Loading.hide()

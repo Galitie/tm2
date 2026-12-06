@@ -751,6 +751,108 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
+[node name="StageMenu" type="CenterContainer" parent="MarginContainer" unique_id=569438266]
+visible = false
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/StageMenu" unique_id=2137040073]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Title" type="MarginContainer" parent="MarginContainer/StageMenu/VBoxContainer" unique_id=196111039]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Label" type="Label" parent="MarginContainer/StageMenu/VBoxContainer/Title" unique_id=1331284839]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Stage Select"
+horizontal_alignment = 1
+vertical_alignment = 3
+autowrap_mode = 3
+
+[node name="1" type="PanelContainer" parent="MarginContainer/StageMenu/VBoxContainer" unique_id=1047508482]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_0h2wq")
+
+[node name="CardInfo" type="Button" parent="MarginContainer/StageMenu/VBoxContainer/1" unique_id=476008950]
+layout_mode = 2
+theme = ExtResource("1_0h2wq")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/StageMenu/VBoxContainer/1/CardInfo" unique_id=614702696]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_0h2wq")
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/StageMenu/VBoxContainer/1/CardInfo/MarginContainer" unique_id=449106409]
+layout_mode = 2
+theme = ExtResource("1_0h2wq")
+alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/StageMenu/VBoxContainer/1/CardInfo/MarginContainer/VBoxContainer" unique_id=135782138]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme = ExtResource("1_0h2wq")
+theme_override_colors/font_color = Color(0, 0.290196, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Grass"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="2" type="PanelContainer" parent="MarginContainer/StageMenu/VBoxContainer" unique_id=1108050334]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_0h2wq")
+
+[node name="CardInfo" type="Button" parent="MarginContainer/StageMenu/VBoxContainer/2" unique_id=1962450997]
+layout_mode = 2
+theme = ExtResource("1_0h2wq")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/StageMenu/VBoxContainer/2/CardInfo" unique_id=402037742]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_0h2wq")
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/StageMenu/VBoxContainer/2/CardInfo/MarginContainer" unique_id=1688033259]
+layout_mode = 2
+theme = ExtResource("1_0h2wq")
+alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/StageMenu/VBoxContainer/2/CardInfo/MarginContainer/VBoxContainer" unique_id=2025067791]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme = ExtResource("1_0h2wq")
+theme_override_colors/font_color = Color(0, 0.290196, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Underdark"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1590902603]
 unique_name_in_owner = true
 
@@ -822,3 +924,5 @@ libraries/ = SubResource("AnimationLibrary_vso1l")
 [connection signal="pressed" from="MarginContainer/RoundMenu/VBoxContainer/2/CardInfo" to="." method="_on_button_pressed" binds= [1]]
 [connection signal="pressed" from="MarginContainer/RoundMenu/VBoxContainer/3/CardInfo" to="." method="_on_button_pressed" binds= [2]]
 [connection signal="pressed" from="MarginContainer/RoundMenu/VBoxContainer/4/CardInfo" to="." method="_on_button_pressed" binds= [2]]
+[connection signal="pressed" from="MarginContainer/StageMenu/VBoxContainer/1/CardInfo" to="." method="_on_button_pressed" binds= [0]]
+[connection signal="pressed" from="MarginContainer/StageMenu/VBoxContainer/2/CardInfo" to="." method="_on_button_pressed" binds= [1]]

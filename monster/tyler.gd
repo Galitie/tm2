@@ -160,4 +160,5 @@ func _get_targetable_monsters() -> Array[CharacterBody2D]:
 
 func get_caffinated():
 	weights = [.5,0,1,0,0,0,.5,0]
+	$canvas/BODY/ITEM.visible = true
 	

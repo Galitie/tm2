@@ -8,7 +8,7 @@
 
 [resource]
 script = ExtResource("4_h688q")
-card_name = "PENTAGRAMIFICATION"
+card_name = "PENTAGRAMICON"
 description = "D̜O̜ Y͛O̮U KN͓̆OͧW͔ W̟HͅA̒ͅT̖̾ YȌ̳U̼ͥ A̻RE͇̾ DO̰ͧING M̞̊O͇R͑T̫͐A͎L?"
 Type = "passive"
 state_id = "summon_2"

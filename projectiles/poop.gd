@@ -27,10 +27,12 @@ func _ready():
 			sprite.play("gun")
 		elif Globals.stage_selected == Globals.STAGE_OPTIONS.UNDERDARK:
 			sprite.play("mush_gun")
+			$CanvasGroup/Light.show()
 		$CanvasGroup.material.set_shader_parameter("outer_color", monster.player_color)
 		
 	
 	if not is_a_summon:
+		sprite.play("default")
 		collision.disabled = true
 		$Lifetime.wait_time = 3
 		$Lifetime.start()

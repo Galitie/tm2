@@ -822,4 +822,6 @@ func add_player_node(player_number):
 	players_node.add_child(player_node)
 	player_node.monster = monster
 	monster.player = player_node
+	if Globals.stage_selected == Globals.STAGE_OPTIONS.UNDERDARK:
+		monster.light.show()
 	

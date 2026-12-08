@@ -20,6 +20,7 @@ var current_state : String
 var mon_name : String
 @onready var name_label = $Name
 @onready var upgrade_label = $NameUpgrade
+@onready var light = $root/Light
 
 var player : Player
 

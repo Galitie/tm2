@@ -70,6 +70,15 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_h012d"]
+offsets = PackedFloat32Array(0.3369863, 0.7123288)
+colors = PackedColorArray(1, 1, 1, 0.59607846, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4i8xl"]
+gradient = SubResource("Gradient_h012d")
+fill = 1
+fill_from = Vector2(0.52991456, 0.5270655)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_vqr27"]
 radius = 15.52
 
@@ -225,6 +234,18 @@ position = Vector2(0, 14)
 sprite_frames = SubResource("SpriteFrames_xsvd0")
 animation = &"gun"
 offset = Vector2(0, -19)
+
+[node name="Light" type="PointLight2D" parent="CanvasGroup" unique_id=2057411905]
+visible = false
+show_behind_parent = true
+position = Vector2(-797, -14)
+scale = Vector2(7.984931, 7.2844257)
+color = Color(0.68235296, 0.99215686, 1, 1)
+energy = 2.0
+blend_mode = 2
+texture = SubResource("GradientTexture2D_4i8xl")
+offset = Vector2(100, 0)
+texture_scale = 0.25
 
 [node name="BodyCollision" type="CollisionShape2D" parent="." unique_id=1828166205]
 shape = SubResource("CircleShape2D_vqr27")

@@ -92,6 +92,15 @@ shader_parameter/line_thickness = 4.0
 shader_parameter/line_color = Color(0, 0, 0, 1)
 shader_parameter/outer_color = Color(0, 0, 0, 0)
 
+[sub_resource type="Gradient" id="Gradient_h012d"]
+offsets = PackedFloat32Array(0.3369863, 0.7123288)
+colors = PackedColorArray(1, 1, 1, 0.59607846, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7e1w5"]
+gradient = SubResource("Gradient_h012d")
+fill = 1
+fill_from = Vector2(0.52991456, 0.5270655)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5105l"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lqt3o"]
@@ -358,6 +367,18 @@ process_material = SubResource("ParticleProcessMaterial_ylcih")
 
 [node name="root" type="CanvasGroup" parent="." unique_id=1110783213]
 material = SubResource("ShaderMaterial_lqt3o")
+
+[node name="Light" type="PointLight2D" parent="root" unique_id=177883640]
+visible = false
+show_behind_parent = true
+position = Vector2(-794, -8)
+scale = Vector2(7.984931, 7.2844257)
+color = Color(0.68235296, 0.99215686, 1, 1)
+energy = 3.0
+blend_mode = 2
+texture = SubResource("GradientTexture2D_7e1w5")
+offset = Vector2(100, 0)
+texture_scale = 0.5
 
 [node name="anim_player" type="AnimationPlayer" parent="root" unique_id=1632828476]
 

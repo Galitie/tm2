@@ -26,7 +26,7 @@ animations = [{
 
 [sub_resource type="Animation" id="Animation_1qvof"]
 resource_name = "DLC"
-length = 2.0
+length = 4.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -34,7 +34,7 @@ tracks/0/path = NodePath("DLC/Sunglasses1:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5133312, 0.5658356, 0.62459546),
+"times": PackedFloat32Array(2.3283284, 2.8416595, 2.894164, 2.9529238),
 "transitions": PackedFloat32Array(4.438277, 2.5491211, 1, 1),
 "update": 0,
 "values": [Vector2(305, -64), Vector2(330, 386), Vector2(330, 390), Vector2(330, 386)]
@@ -46,7 +46,7 @@ tracks/1/path = NodePath("DLC/Sunglasses2:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.00018646917, 0.25314075, 0.291623, 0.3373251),
+"times": PackedFloat32Array(2.3285148, 2.581469, 2.6199512, 2.6656535),
 "transitions": PackedFloat32Array(7.464262, 0.16493858, 1, 1),
 "update": 0,
 "values": [Vector2(473, -121.000015), Vector2(509.99994, 442), Vector2(510, 449), Vector2(510, 442)]
@@ -58,7 +58,7 @@ tracks/2/path = NodePath("DLC/Stamp:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 1.1762469, 1.2095802),
+"times": PackedFloat32Array(2.3283284, 3.5045753, 3.5379086),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, false, true]
@@ -70,7 +70,7 @@ tracks/3/path = NodePath("DLC/Stamp:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 1.1762469, 1.2095802, 1.369139),
+"times": PackedFloat32Array(2.3283284, 3.5045753, 3.5379086, 3.6974673),
 "transitions": PackedFloat32Array(1, 1, 0.22531268, 6.4980164),
 "update": 0,
 "values": [Vector2(855, 385), Vector2(855, 385), Vector2(855, 385), Vector2(855, 455)]
@@ -82,7 +82,7 @@ tracks/4/path = NodePath("DLC/Stamp:rotation")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 1.1762469, 1.2095802, 1.3719146),
+"times": PackedFloat32Array(2.3283284, 3.5045753, 3.5379086, 3.700243),
 "transitions": PackedFloat32Array(1, 1, 0.24148414, 7.727487),
 "update": 0,
 "values": [0.0, 0.0, 0.0, 0.13788101090755164]
@@ -94,7 +94,7 @@ tracks/5/path = NodePath("DLC/Stamp:scale")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 1.1762469, 1.2095802, 1.3760779, 1.4343646, 1.5231824),
+"times": PackedFloat32Array(2.3283284, 3.5045753, 3.5379086, 3.7044063, 3.762693, 3.8515108),
 "transitions": PackedFloat32Array(1, 1, 0.29730183, 5.8563466, 2.5491211, 0.3415101),
 "update": 0,
 "values": [Vector2(1.8333334, 1.8333334), Vector2(1.8333334, 1.8333334), Vector2(2, 2), Vector2(0.75, 0.75), Vector2(0.8, 0.8), Vector2(0.75, 0.75)]
@@ -106,7 +106,7 @@ tracks/6/path = NodePath("DLC/AudioStreamPlayer2D:playing")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0.18498473, 0.46517932, 1.3603526),
+"times": PackedFloat32Array(2.513313, 2.7935076, 3.6886811),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, true, true]
@@ -118,7 +118,7 @@ tracks/7/path = NodePath("DLC/AudioStreamPlayer2D:stream")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.7268811, 0.79434615),
+"times": PackedFloat32Array(2.3283284, 3.0552094, 3.1226745),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [ExtResource("9_cvc1e"), ExtResource("9_cvc1e"), ExtResource("8_re817")]

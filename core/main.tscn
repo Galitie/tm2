@@ -25,7 +25,7 @@ angle_max = 720.0
 gravity = Vector3(0, 98, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vp4v2"]
-size = Vector2(1174, 100)
+size = Vector2(1174, 219)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7ua4h"]
 
@@ -41,7 +41,6 @@ shader_parameter/Freq = 10.0
 
 [node name="Game" type="Node2D" unique_id=464398111]
 script = ExtResource("1_5vw27")
-override_sudden_death_time = 5.0
 
 [node name="Background" type="TextureRect" parent="." unique_id=1413242439]
 z_index = -99
@@ -73,7 +72,7 @@ process_material = SubResource("ParticleProcessMaterial_ntwa4")
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1733892646]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=1439216049 groups=["Walls"]]
-position = Vector2(577, -7)
+position = Vector2(577, -66.5)
 shape = SubResource("RectangleShape2D_vp4v2")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=348349548 groups=["Walls"]]

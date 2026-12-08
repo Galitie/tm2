@@ -123,7 +123,7 @@ func _physics_process(_delta):
 
 
 func _on_hurtbox_area_entered(area):
-	if $UnicornTimer.time_left > 0 or $ZombieTimer.time_left > 0:
+	if $UnicornTimer.time_left > 0:
 		return
 	var attacker: Node
 	if area != hitbox:
@@ -171,6 +171,8 @@ func take_damage(attacker = null, current_state : String = "", ignore_crit: bool
 	var is_blocking : bool = false
 	var shield_broken : bool = false
 	if override_damage:
+		if $UnicornTimer.time_left > 0:
+			return
 		modify_hp(-override_damage)
 		damage = override_damage
 	elif current_state.contains("block") and type != attack_type.POISON:
@@ -196,6 +198,8 @@ func take_damage(attacker = null, current_state : String = "", ignore_crit: bool
 			block_feedback()
 			return
 	if type == attack_type.MONSTER:
+		if $UnicornTimer.time_left > 0:
+			return
 		if shield_broken:
 			var effect: Sprite2D = $effect
 			if effect_tween:
@@ -209,13 +213,14 @@ func take_damage(attacker = null, current_state : String = "", ignore_crit: bool
 						heal_effect(attacker, .10, "HP HEAL")
 					else:
 						heal_effect(attacker, .05, "HP HEAL")
-				if player.poison and !player.poison_more and !player.poison_blood_3:
-					attacker.poison_stack = 1
-				if player.poison_more and !player.poison_blood_3:
-					attacker.poison_stack = 2
-				if player.poison_blood_3:
-					attacker.poison_stack = 3
-				attacker.get_poisoned()
+				if player.poison:
+					if player.poison and !player.poison_more and !player.poison_blood_3:
+						attacker.poison_stack = 1
+					if player.poison_more and !player.poison_blood_3:
+						attacker.poison_stack = 2
+					if player.poison_blood_3:
+						attacker.poison_stack = 3
+					attacker.get_poisoned()
 		#TODO: Currently a bug that if someone else is doing a mirror block
 		# but I have thorns, I am thorning myself over my own attack!
 		if thorns:
@@ -229,9 +234,15 @@ func take_damage(attacker = null, current_state : String = "", ignore_crit: bool
 			damage = 1
 		modify_hp(-damage)
 	elif type == attack_type.THROWN:
+		if $UnicornTimer.time_left > 0:
+			return
 		damage = floori(current_hp / 2)
+		if damage == 0:
+			damage = 1
 		modify_hp(-damage)
 	elif type == attack_type.THORN:
+		if $UnicornTimer.time_left > 0:
+			return
 		if attacker != self:
 			await get_tree().create_timer(.25).timeout
 			damage = 1
@@ -239,10 +250,14 @@ func take_damage(attacker = null, current_state : String = "", ignore_crit: bool
 			modify_hp(-damage)
 			thorn_effect()	
 	elif type == attack_type.POISON:
+		if $UnicornTimer.time_left > 0:
+			return
 		mod_monster(Color("6bff7d"))
 		get_tree().create_tween().tween_method(mod_monster, Color("6bff7d"), mod_color, 1).set_trans(Tween.TRANS_CUBIC)
 		mod_text = " POISON"
 	elif type == attack_type.BOMB:
+		if $UnicornTimer.time_left > 0:
+			return
 		if attacker != null:
 			if player.bomb_no_damage and attacker == self:
 				block_feedback()
@@ -251,6 +266,8 @@ func take_damage(attacker = null, current_state : String = "", ignore_crit: bool
 		damage = round(10 + random_modifier)
 		modify_hp(-damage)
 	elif type == attack_type.PROJECTILE:
+		if $UnicornTimer.time_left > 0:
+			return
 		if player.super_matrix:
 			var rand = [1,2].pick_random()
 			if rand == 1:
@@ -269,17 +286,23 @@ func take_damage(attacker = null, current_state : String = "", ignore_crit: bool
 		damage = random_modifier
 		modify_hp(-damage)
 	elif type == attack_type.SLIME:
+		if $UnicornTimer.time_left > 0:
+			return
 		damage = randi_range(1,5)
 		mod_text = " SLIME"
 		attacker.remove_slime()
 		modify_hp(-damage)
 	if Globals.is_sudden_death_mode:
+		if $UnicornTimer.time_left > 0:
+			return
 		damage = 999
 		modify_hp(-damage)
 	$Damage.text = str(int(damage)) + crit_text + mod_text
 	unlocks.add_counter("total_damage_dealt", int(damage))
 	animation_player_damage.play("damage")
 	hit_effect(critted, shield_broken)
+	if $UnicornTimer.time_left > 0:
+			return
 	state_machine.transition_state("hurt")
 	if current_hp <= 0:
 		if player.zombie and !player.revived and !Globals.is_sudden_death_mode:
@@ -463,7 +486,7 @@ func send_flying(attacker: Node) -> void:
 		attacker_position = global_position
 	knockback = (global_position - attacker_position).normalized().x
 	Globals.game.freeze_frame(self)
-	await get_tree().create_timer(1.25).timeout
+	await get_tree().create_timer(1).timeout
 	Controller.Vibrate(player.controller_port, 1, 1, .75)
 
 

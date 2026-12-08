@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://cogtegn0d5ffw" path="res://parts/devil_cloak.tres" id="2_e31ay"]
 [ext_resource type="Resource" uid="uid://dq5jkuyqkgxb5" path="res://parts/devil_hat.tres" id="3_kbmvq"]
 [ext_resource type="Script" uid="uid://bfco2om6esxdu" path="res://card/card_info.gd" id="4_0yoap"]
+[ext_resource type="Resource" uid="uid://cd6g6i08vvlo5" path="res://card/cards/summon_caffine.tres" id="5_e31ay"]
 
 [resource]
 script = ExtResource("4_0yoap")
@@ -14,3 +15,4 @@ state_id = "final_summon"
 unique = true
 locked = true
 parts_and_acc = Array[ExtResource("1_kbmvq")]([ExtResource("2_e31ay"), ExtResource("3_kbmvq")])
+unlocked_cards = Array[ExtResource("4_0yoap")]([ExtResource("5_e31ay")])

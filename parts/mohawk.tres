@@ -8,6 +8,6 @@
 script = ExtResource("2_2gsny")
 type = 8
 texture = ExtResource("3_6j0h5")
-offset = Vector2(0, -10)
+offset = Vector2(0, -8)
 is_accessory = true
 metadata/_custom_type_script = "uid://bba020kqbcn8s"

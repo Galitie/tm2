@@ -85,7 +85,7 @@ func _physics_process(_delta):
 					mon_names.pop_back()
 
 		if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_B):
-			if current_user_position_in_button_array == 1: #if current highlighted button is color
+			if current_user_position_in_button_array == 2: #if current highlighted button is color
 				if mon_colors.size() >= 2:
 					var previous_element = mon_colors.size() - 2
 					var previous_color = mon_colors[previous_element]

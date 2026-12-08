@@ -11,7 +11,7 @@ var player : Player
 
 enum States {IDLE, NAPPING, FOLLOWING, KNOCKED_OUT, UPGRADE, FIGHT_START, CHASING, THROWING}
 var keys = ["IDLE", "NAPPING", "FOLLOWING", "KNOCKED_OUT", "UPGRADE", "FIGHT_START", "CHASING", "THROWING"]
-var weights = [.5,.5,1,0,0,0,.25,0]
+var weights = [.5,.5,1,0,0,0,.5,0]
 var current_state : States = States.IDLE
 var rng = RandomNumberGenerator.new()
 var nap_time: float = 5
@@ -32,7 +32,7 @@ func _ready():
 	canvas.material.set_shader_parameter("line_thickness", new_thickness)
 	canvas.material.set_shader_parameter("outer_color", monster.player_color)
 	velocity = Vector2.ZERO
-	move_speed = monster.move_speed * 2
+	move_speed = monster.move_speed * 1.25
 	set_state(States.UPGRADE)
 
 func _physics_process(_delta: float) -> void:
@@ -157,3 +157,7 @@ func _get_targetable_monsters() -> Array[CharacterBody2D]:
 			targetable.append(mon)
 
 	return targetable
+
+func get_caffinated():
+	weights = [.5,0,1,0,0,0,.5,0]
+	

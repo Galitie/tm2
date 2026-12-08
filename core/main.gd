@@ -119,7 +119,7 @@ func freeze_frame(monster: Monster) -> void:
 	Globals.game.pause_game(1.50)
 	camera_tracking = false
 	await get_tree().create_tween().tween_property(camera, "zoom", Vector2(0.8, 0.8), 0.1).finished
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(1).timeout
 	camera_tracking = true
 
 
@@ -579,6 +579,8 @@ func apply_card_resource_effects(card_resource : Resource, player):
 			"final_summon":
 				player.has_final_summon = true
 				spawn_tyler(player.monster)
+			"caffine":
+				player.tyler.get_caffinated()
 			_:
 				player.monster.state_machine.state_choices[card_resource.Type].append(card_resource.state_id)
 	if card_resource.remove_specific_states.size():

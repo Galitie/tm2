@@ -4,9 +4,11 @@ class_name BeingThrown
 var monster: CharacterBody2D
 var throw = false
 var hit_ground = false
+var random_direction
 
 
 func Enter():
+	random_direction = Vector2(randf_range(-1.0, 1.0),randf_range(-1.0, 1.0)).normalized()
 	monster.velocity = Vector2.ZERO
 	monster.animation_player.play("idle")
 	get_tree().create_tween().tween_property(monster, "rotation_degrees", 180, .50)
@@ -21,7 +23,7 @@ func Enter():
 
 func Update(delta:float):
 	if throw:
-		monster.global_position += Vector2((monster.global_position - monster.tyler_position.position).normalized().x, -1.0) * 500 * delta
+		monster.global_position += random_direction * 500 * delta
 		monster.rotation += 10.0 * delta
 	if hit_ground:
 		monster.global_rotation = 0
@@ -31,12 +33,10 @@ func Update(delta:float):
 
 
 func Exit():
+	throw = false
+	hit_ground = false
 	monster.global_rotation = 0
 	monster.global_rotation_degrees = 0
-	var root: Node2D = monster.get_node("root")
-	var s: Vector2 = root.scale
-	s.x = abs(s.x)
-	root.scale = s
 	monster.velocity = Vector2.ZERO
 	
 func animation_finished(anim_name: String) -> void:

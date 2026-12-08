@@ -28,19 +28,18 @@ func _ready():
 	current_user_position_in_human_button_array = 0
 	create_stylebox()
 	input_paused = true
-	await get_tree().create_timer(2.25).timeout
 	$DLC/AnimationPlayer.play("DLC")
 
 
 func _physics_process(_delta):
 	if Controller.IsButtonJustPressed(0, JOY_BUTTON_START) and !started:
+		$DLC/AnimationPlayer.stop()
 		started = true
 		%AudioStreamPlayer.stream = menu_sfx
 		%AudioStreamPlayer.play()
 		$TextureRect.hide()
 		input_paused = false
 		$DLC.visible = false
-		$DLC/AnimationPlayer.stop()
 	
 	if input_paused:
 		return

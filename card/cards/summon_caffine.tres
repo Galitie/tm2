@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardResourceScript" format=3 uid="uid://cd6g6i08vvlo5"]
+
+[ext_resource type="Script" uid="uid://bba020kqbcn8s" path="res://monster/monster_part.gd" id="1_scydp"]
+[ext_resource type="Script" uid="uid://bfco2om6esxdu" path="res://card/card_info.gd" id="4_l2j5l"]
+
+[resource]
+script = ExtResource("4_l2j5l")
+card_name = "CAFFINE"
+description = "B̷̼̪́̄͊̂L̴̝̲̩̍̈́̆ͅẠ̶̡̲̘̇͆̕Ç̸̟̳̒K̸͍͝ ̸͓̺͐͒C̶̹̏̃O̷̬̎̒̔̏F̵̲͎͎̿̓̓̄F̴͍̟͆̽̚͝E̷͓͕̥̙̕E̶̗̭͈̞͊ ̴̲͌ͅN̶̝̬͂Ó̸͚̺̿̏͝ ̸̙́͛̆̔N̶̙̠̫̼̒͊A̶̲̅͘P̸̨̱̿̀̚P̴̧͖͛Y̴̨͚͇̙̐͒̈͋"
+Type = "passive"
+state_id = "caffine"
+unique = true
+locked = true

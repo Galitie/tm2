@@ -23,8 +23,12 @@ func _ready():
 	$CanvasGroup.material.set_shader_parameter("line_thickness", new_thickness)
 	
 	if is_a_summon:
-		sprite.play("gun")
+		if Globals.stage_selected == Globals.STAGE_OPTIONS.DEFAULT:
+			sprite.play("gun")
+		elif Globals.stage_selected == Globals.STAGE_OPTIONS.UNDERDARK:
+			sprite.play("mush_gun")
 		$CanvasGroup.material.set_shader_parameter("outer_color", monster.player_color)
+		
 	
 	if not is_a_summon:
 		collision.disabled = true
@@ -85,7 +89,10 @@ func shoot_projectile():
 	projectile.position = position + Vector2(17 * projectile.direction.x, -5)
 	projectile.z_index = self.z_index
 	Globals.game.add_child(projectile)
-	$AnimationPlayer.play("shoot")
+	if Globals.stage_selected == Globals.STAGE_OPTIONS.DEFAULT:
+		$AnimationPlayer.play("shoot")
+	elif Globals.stage_selected == Globals.STAGE_OPTIONS.UNDERDARK:
+		$AnimationPlayer.play("mush_shoot")
 	await $AnimationPlayer.animation_finished
 	$AnimationPlayer.play("idle")
 

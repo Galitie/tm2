@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CardResourceScript" format=3 uid="uid://cd6g6i08vvlo5"]
 
 [ext_resource type="Script" uid="uid://bba020kqbcn8s" path="res://monster/monster_part.gd" id="1_scydp"]
+[ext_resource type="Resource" uid="uid://02so1n2ifilr" path="res://parts/angry.tres" id="2_3wgmt"]
 [ext_resource type="Script" uid="uid://bfco2om6esxdu" path="res://card/card_info.gd" id="4_l2j5l"]
 
 [resource]
@@ -11,3 +12,4 @@ Type = "passive"
 state_id = "caffine"
 unique = true
 locked = true
+parts_and_acc = Array[ExtResource("1_scydp")]([ExtResource("2_3wgmt")])

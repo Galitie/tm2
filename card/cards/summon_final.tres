@@ -15,4 +15,6 @@ state_id = "final_summon"
 unique = true
 locked = true
 parts_and_acc = Array[ExtResource("1_kbmvq")]([ExtResource("2_e31ay"), ExtResource("3_kbmvq")])
+attribute_1 = 4
+attribute_label_1 = "1"
 unlocked_cards = Array[ExtResource("4_0yoap")]([ExtResource("5_e31ay")])

@@ -1,11 +1,13 @@
-[gd_scene load_steps=17 format=4 uid="uid://b03qji6okxywb"]
+[gd_scene format=4 uid="uid://b03qji6okxywb"]
 
 [ext_resource type="Shader" uid="uid://7bo6dltlcqry" path="res://monster/outline.gdshader" id="1_a7brd"]
 [ext_resource type="Texture2D" uid="uid://b5sjapvyrr6u7" path="res://projectiles/poo.png" id="1_lpi03"]
 [ext_resource type="Script" uid="uid://dp6gfj8biibis" path="res://projectiles/poop.gd" id="1_vqr27"]
 [ext_resource type="Texture2D" uid="uid://dyd1506i4ywry" path="res://projectiles/poo_gun.png" id="3_a7brd"]
 [ext_resource type="AudioStream" uid="uid://b72fw0suma1hh" path="res://sounds/gun.ogg" id="5_3qwmj"]
+[ext_resource type="Texture2D" uid="uid://co5j61ad5fjo2" path="res://projectiles/mush_gun.png" id="5_4i8xl"]
 [ext_resource type="Texture2D" uid="uid://d34o21umbbvac" path="res://projectiles/poop_shoot.png" id="5_xsvd0"]
+[ext_resource type="Texture2D" uid="uid://cgd8bhmomscac" path="res://projectiles/mush_shoot.png" id="6_aeysv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a7brd"]
 resource_local_to_scene = true
@@ -31,7 +33,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uuxsx")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -39,15 +41,31 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3qwmj")
 }],
-"loop": true,
+"loop": 1,
 "name": &"gun",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_4i8xl")
+}],
+"loop": 1,
+"name": &"mush_gun",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_aeysv")
+}],
+"loop": 1,
+"name": &"mush_shoot",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("5_xsvd0")
 }],
-"loop": true,
+"loop": 1,
 "name": &"shoot",
 "speed": 5.0
 }]
@@ -96,6 +114,18 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector2(0, -19)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasGroup/Sprite2D:animation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"gun"]
+}
 
 [sub_resource type="Animation" id="Animation_a7brd"]
 resource_name = "idle"
@@ -125,6 +155,22 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.0523599, 0.0, -0.0523599, 0.0, 0.0523599]
+}
+
+[sub_resource type="Animation" id="Animation_ck3mt"]
+resource_name = "mush_shoot"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasGroup/Sprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.39),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"mush_shoot", &"mush_gun"]
 }
 
 [sub_resource type="Animation" id="Animation_s7ckq"]
@@ -160,44 +206,44 @@ tracks/1/keys = {
 _data = {
 &"RESET": SubResource("Animation_uuxsx"),
 &"idle": SubResource("Animation_a7brd"),
+&"mush_shoot": SubResource("Animation_ck3mt"),
 &"shoot": SubResource("Animation_s7ckq")
 }
 
-[node name="Poop" type="CharacterBody2D"]
+[node name="Poop" type="CharacterBody2D" unique_id=1365162912]
 collision_layer = 2
 collision_mask = 2
 motion_mode = 1
 platform_on_leave = 2
 script = ExtResource("1_vqr27")
 
-[node name="CanvasGroup" type="CanvasGroup" parent="."]
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1100071754]
 material = SubResource("ShaderMaterial_a7brd")
 position = Vector2(0, 14)
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="CanvasGroup"]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="CanvasGroup" unique_id=508399995]
 sprite_frames = SubResource("SpriteFrames_xsvd0")
+animation = &"gun"
 offset = Vector2(0, -19)
 
-[node name="BodyCollision" type="CollisionShape2D" parent="."]
+[node name="BodyCollision" type="CollisionShape2D" parent="." unique_id=1828166205]
 shape = SubResource("CircleShape2D_vqr27")
 disabled = true
 
-[node name="CheckToSpawnCollision" type="Area2D" parent="."]
+[node name="CheckToSpawnCollision" type="Area2D" parent="." unique_id=1413494954]
 collision_layer = 2
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckToSpawnCollision"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckToSpawnCollision" unique_id=1459127871]
 shape = SubResource("CircleShape2D_a7brd")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_uuxsx")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1216986254]
+libraries/ = SubResource("AnimationLibrary_uuxsx")
 
-[node name="Lifetime" type="Timer" parent="."]
+[node name="Lifetime" type="Timer" parent="." unique_id=275948116]
 one_shot = true
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2017009191]
 stream = ExtResource("5_3qwmj")
 volume_db = -20.0
 

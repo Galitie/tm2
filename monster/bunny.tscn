@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cwh7rpj3fn4nl" path="res://monster/monster_part_node.gd" id="3_m81kn"]
 [ext_resource type="Texture2D" uid="uid://cj11g4e2r0lln" path="res://parts/bunny_ear.png" id="4_vonwv"]
 [ext_resource type="Texture2D" uid="uid://kiwi86m7fjn0" path="res://parts/bunny_foreleg.png" id="5_5ecvt"]
+[ext_resource type="Texture2D" uid="uid://c3hrshqwkyrxm" path="res://parts/angry.png" id="6_2odwa"]
 [ext_resource type="Texture2D" uid="uid://tx761b7nktf1" path="res://parts/devil_hat.png" id="6_2woqb"]
 [ext_resource type="Texture2D" uid="uid://k34rdlg3wyet" path="res://parts/bunny_eye.png" id="6_jsbfh"]
 [ext_resource type="Shader" uid="uid://3uoclq0ivabh" path="res://monster/back.gdshader" id="6_vonwv"]
@@ -72,7 +73,8 @@ position = Vector2(31.53, -15.52)
 rotation = 0.226893
 
 [node name="sprite" type="Sprite2D" parent="BODY/HEAD/HEAD_anim_offset/GLASSES/GLASSES_anim_offset" unique_id=1958915461]
-offset = Vector2(6, 10)
+texture = ExtResource("6_2odwa")
+offset = Vector2(-2, 8)
 
 [node name="HAT" type="Node2D" parent="BODY/HEAD/HEAD_anim_offset" unique_id=1319891111]
 position = Vector2(23.905, -34.75)

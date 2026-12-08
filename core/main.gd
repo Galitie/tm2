@@ -223,6 +223,7 @@ func _process(_delta):
 	if ready_players.size() == players.size() and current_mode == Modes.CUSTOMIZE:
 		$Camera2D/CanvasLayer/CustomizeMenu.disable()
 		$Camera2D/CanvasLayer/CustomizeMenu.hide()
+		$Camera2D/CanvasLayer/CustomizeMenu.queue_free()
 		if start_in_fight_mode:
 			set_fight_mode()
 		else:

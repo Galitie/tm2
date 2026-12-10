@@ -102,7 +102,7 @@ one_shot = true
 one_shot = true
 
 [node name="SuddenDeathTimer" type="Timer" parent="." unique_id=302841574]
-wait_time = 60.0
+wait_time = 63.0
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1257791796]

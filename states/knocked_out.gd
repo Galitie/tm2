@@ -16,6 +16,7 @@ func Enter():
 	monster.aura.visible = false
 	monster.poisoned = false
 	monster.poison_particles.emitting = false
+	monster.light.hide()
 
 	if !Globals.is_sudden_death_mode:
 		monster.animation_player.play("faint")

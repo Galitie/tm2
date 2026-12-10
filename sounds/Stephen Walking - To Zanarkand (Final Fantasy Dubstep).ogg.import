@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dgics6jo30l2i"
+path="res://.godot/imported/Stephen Walking - To Zanarkand (Final Fantasy Dubstep).ogg-7e42a7d28a57bf9188a93723257bffa6.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/Stephen Walking - To Zanarkand (Final Fantasy Dubstep).ogg"
+dest_files=["res://.godot/imported/Stephen Walking - To Zanarkand (Final Fantasy Dubstep).ogg-7e42a7d28a57bf9188a93723257bffa6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

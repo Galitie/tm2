@@ -21,6 +21,8 @@ func Enter():
 	monster.toggle_effect_graphic(false)
 	monster.poisoned = false
 	monster.poison_particles.emitting = false
+	if Globals.stage_selected == Globals.STAGE_OPTIONS.UNDERDARK:
+		monster.light.show()
 	if monster.thorns:
 		monster.aura.visible = true
 	

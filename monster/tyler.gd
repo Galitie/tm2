@@ -11,7 +11,7 @@ var player : Player
 
 enum States {IDLE, NAPPING, FOLLOWING, KNOCKED_OUT, UPGRADE, FIGHT_START, CHASING, THROWING}
 var keys = ["IDLE", "NAPPING", "FOLLOWING", "KNOCKED_OUT", "UPGRADE", "FIGHT_START", "CHASING", "THROWING"]
-var weights = [.5,.5,1,0,0,0,.5,0]
+var weights = [.5,.5,1,0,0,0,.35,0]
 var current_state : States = States.IDLE
 var rng = RandomNumberGenerator.new()
 var nap_time: float = 5

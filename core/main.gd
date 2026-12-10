@@ -263,7 +263,10 @@ func set_customize_mode():
 
 
 func set_upgrade_mode():
-	transition_audio("uid://bnfvpcj04flvs", .5)
+	if Globals.stage_selected == Globals.STAGE_OPTIONS.UNDERDARK:
+		transition_audio("uid://dnl6pkkb6jtf0", .5)
+	else:
+		transition_audio("uid://bnfvpcj04flvs", .5)
 	current_mode = Modes.UPGRADE
 	clean_up_screen()
 	if current_round == 0:
@@ -306,7 +309,7 @@ func transition_audio(dest_uid: String, length: float = 1.0) -> void:
 	await get_tree().create_tween().tween_property(audio_player_loop, "volume_db", -40.0, length).finished
 	audio_player_loop.stream = load(dest_uid)
 	audio_player_loop.play()
-	await get_tree().create_tween().tween_property(audio_player_loop, "volume_db", 0.00, length).finished
+	await get_tree().create_tween().tween_property(audio_player_loop, "volume_db", -10.0, length).finished
 
 
 func set_fight_mode():
@@ -314,7 +317,10 @@ func set_fight_mode():
 	current_round += 1
 	upgrade_menu.pause_all_inputs()
 	upgrade_menu.visible = false
-	transition_audio("uid://mysomdex1y7k", .5)
+	if Globals.stage_selected == Globals.STAGE_OPTIONS.UNDERDARK:
+		transition_audio("uid://dgics6jo30l2i", .5)
+	else:
+		transition_audio("uid://mysomdex1y7k", .5)
 	reset_specials_text()
 	$Camera2D/CanvasLayer/Specials.visible = true
 	#rankings.visible = true

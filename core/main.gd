@@ -13,6 +13,7 @@ var total_rounds : int = 7
 @onready var upgrade_menu : Node = $Camera2D/CanvasLayer/UpgradePanel
 @onready var sudden_death_label: RichTextLabel = $Camera2D/CanvasLayer/SuddenDeathLabel
 @onready var sudden_death_timer: Timer = $SuddenDeathTimer
+@onready var background = $Background
 
 @onready var sudden_death_overlay: Sprite2D = $Camera2D/CanvasLayer/SuddenDeath
 const SUDDEN_DEATH_MAX_RADIUS: float = 1.279
@@ -145,9 +146,6 @@ func set_up_game():
 	for player in players:
 		player.player_state = Globals.player_states[counter]
 		counter += 1
-	
-	if Globals.stage_selected == Globals.STAGE_OPTIONS.UNDERDARK:
-		$Background.texture = load("res://stages/underdark.png")
 	$Camera2D/CanvasLayer/CustomizeMenu.set_customize_panels(players)
 	upgrade_menu.set_upgrade_panels(players)
 	$PauseTimer.timeout.connect(_unpause)
@@ -259,7 +257,6 @@ func set_customize_mode():
 		player.monster.move_name_upgrade()
 		player.monster.target_point = player.customize_pos
 		player.monster.state_machine.transition_state("upgradestart")
-
 
 
 func set_upgrade_mode():

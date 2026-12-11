@@ -146,6 +146,10 @@ func _physics_process(_delta):
 			for other_button in stage_button_array:
 				if other_button != button:
 					other_button.remove_theme_stylebox_override("panel")
+			if current_user_position_in_stage_button_array == 0:
+				Globals.game.background.texture = load("res://stages/grass.png")
+			if current_user_position_in_stage_button_array == 1:
+				Globals.game.background.texture = load("res://stages/underdark.png")
 			
 		if Controller.IsButtonJustPressed(0, JOY_BUTTON_A):
 			%AudioStreamPlayer.stream = menu_sfx

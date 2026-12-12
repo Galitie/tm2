@@ -2,12 +2,9 @@
 
 [ext_resource type="Script" uid="uid://sdvxhlxs2o0s" path="res://monster/monster.gd" id="1_ni8ke"]
 [ext_resource type="Shader" uid="uid://7bo6dltlcqry" path="res://monster/outline.gdshader" id="2_5105l"]
-[ext_resource type="Resource" uid="uid://bmuty588j22o" path="res://card/cards/summon_1.tres" id="2_af4m0"]
 [ext_resource type="Texture2D" uid="uid://cg3oo6qo0whi0" path="res://parts/bee_hat.png" id="2_fhc63"]
 [ext_resource type="Texture2D" uid="uid://cmmlllxluu8y7" path="res://effects/rainbow.png" id="3_6bokv"]
 [ext_resource type="Texture2D" uid="uid://c73ac2auwuwbw" path="res://effects/thorn_aura.png" id="3_hqfdu"]
-[ext_resource type="Resource" uid="uid://x0mer8kjvw13" path="res://card/cards/summon_2.tres" id="3_u5la2"]
-[ext_resource type="Resource" uid="uid://dvfm8tscy0mbu" path="res://card/cards/summon_final.tres" id="4_nkxd6"]
 [ext_resource type="Texture2D" uid="uid://d2lgutubkr8my" path="res://effects/block_broken.png" id="5_6bokv"]
 [ext_resource type="Texture2D" uid="uid://vee67dvqckak" path="res://effects/farts.png" id="6_af4m0"]
 [ext_resource type="Texture2D" uid="uid://dwju22mna82p" path="res://effects/block_broken2.png" id="6_xeefn"]
@@ -85,6 +82,15 @@ initial_velocity_max = 255.87
 gravity = Vector3(0, 300, 0)
 alpha_curve = SubResource("CurveTexture_ydc0v")
 
+[sub_resource type="Gradient" id="Gradient_h012d"]
+offsets = PackedFloat32Array(0.3369863, 0.7123288)
+colors = PackedColorArray(1, 1, 1, 0.59607846, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7e1w5"]
+gradient = SubResource("Gradient_h012d")
+fill = 1
+fill_from = Vector2(0.52991456, 0.5270655)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lqt3o"]
 resource_local_to_scene = true
 shader = ExtResource("2_5105l")
@@ -94,15 +100,6 @@ shader_parameter/colors = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 shader_parameter/line_thickness = 4.0
 shader_parameter/line_color = Color(0, 0, 0, 1)
 shader_parameter/outer_color = Color(0, 0, 0, 0)
-
-[sub_resource type="Gradient" id="Gradient_h012d"]
-offsets = PackedFloat32Array(0.3369863, 0.7123288)
-colors = PackedColorArray(1, 1, 1, 0.59607846, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_7e1w5"]
-gradient = SubResource("Gradient_h012d")
-fill = 1
-fill_from = Vector2(0.52991456, 0.5270655)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5105l"]
 
@@ -351,7 +348,6 @@ y_sort_enabled = true
 motion_mode = 1
 wall_min_slide_angle = 0.0174533
 script = ExtResource("1_ni8ke")
-pre_loaded_cards = Array[Resource]([ExtResource("2_af4m0"), ExtResource("3_u5la2"), ExtResource("4_nkxd6")])
 
 [node name="PoisonParticles" type="GPUParticles2D" parent="." unique_id=1134642301]
 emitting = false
@@ -369,20 +365,22 @@ explosiveness = 0.06
 randomness = 0.08
 process_material = SubResource("ParticleProcessMaterial_ylcih")
 
-[node name="root" type="CanvasGroup" parent="." unique_id=1110783213]
-material = SubResource("ShaderMaterial_lqt3o")
-
-[node name="Light" type="PointLight2D" parent="root" unique_id=177883640]
+[node name="Light" type="PointLight2D" parent="." unique_id=177883640]
 visible = false
 show_behind_parent = true
+light_mask = 2
 position = Vector2(-794, -8)
 scale = Vector2(7.984931, 7.2844257)
-color = Color(0.68235296, 0.99215686, 1, 1)
-energy = 3.0
+color = Color(0.62280506, 0.9668316, 0.9608759, 1)
+energy = 3.67
 blend_mode = 2
+range_item_cull_mask = 2
 texture = SubResource("GradientTexture2D_7e1w5")
 offset = Vector2(100, 0)
 texture_scale = 0.5
+
+[node name="root" type="CanvasGroup" parent="." unique_id=1110783213]
+material = SubResource("ShaderMaterial_lqt3o")
 
 [node name="anim_player" type="AnimationPlayer" parent="root" unique_id=1632828476]
 

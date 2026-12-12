@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 var player : Player
 @onready var monster : Monster
+var monster_state
 
 @onready var canvas = $canvas
 @onready var anim_player = $anim_player
@@ -22,6 +23,7 @@ var move_speed
 var walk_audio : String = "res://sounds/tyler_walk.ogg"
 
 var target_mon : Monster = null
+var target_mon_state
 
 func _ready():
 	add_to_group("DepthEntity")
@@ -36,6 +38,7 @@ func _ready():
 	set_state(States.UPGRADE)
 
 func _physics_process(_delta: float) -> void:
+	monster_state = monster.state_machine.current_state.name.to_lower()
 	if current_state == States.FOLLOWING:
 		direction = monster.global_position - global_position
 		if direction.length() > 100 and monster.current_hp > 0:
@@ -47,16 +50,21 @@ func _physics_process(_delta: float) -> void:
 	if current_state == States.CHASING and (target_mon == null or target_mon.current_hp <= 0):
 		choose_new_state()
 	elif current_state == States.CHASING:
+		target_mon_state = target_mon.state_machine.current_state.name.to_lower()
 		direction = target_mon.global_position - global_position
 		if direction.length() > 50 and target_mon.current_hp > 0:
 			velocity = direction.normalized() * move_speed
-		elif !target_mon.state_machine.current_state.name.to_lower().contains("block"):
+		elif !target_mon_state.contains("block"):
 			state_timer.stop()
 			choose_new_state(States.THROWING)
 			target_mon._on_throwing_mon(self)
 	move_and_slide()
 	if monster.current_hp == 0 and current_state != States.KNOCKED_OUT:
 		state_timer.stop()
+		set_state(States.KNOCKED_OUT)
+	if monster_state == "win":
+		set_state(States.UPGRADE)
+	if monster_state == "lose" and current_state != States.KNOCKED_OUT:
 		set_state(States.KNOCKED_OUT)
 
 

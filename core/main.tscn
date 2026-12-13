@@ -74,21 +74,21 @@ process_material = SubResource("ParticleProcessMaterial_ntwa4")
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1733892646]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=1439216049 groups=["Walls"]]
-position = Vector2(577, -66.5)
+position = Vector2(577, -69.5)
 shape = SubResource("RectangleShape2D_vp4v2")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=348349548 groups=["Walls"]]
-position = Vector2(577, 650)
+position = Vector2(577, 723)
 shape = SubResource("RectangleShape2D_vp4v2")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls" unique_id=1793889367 groups=["Walls"]]
-position = Vector2(-4.887581e-06, 322)
+position = Vector2(-88.00002, 321.99997)
 rotation = -1.57155
 scale = Vector2(0.560061, 1)
 shape = SubResource("RectangleShape2D_vp4v2")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Walls" unique_id=1947540191 groups=["Walls"]]
-position = Vector2(1154, 320.99997)
+position = Vector2(1238, 321)
 rotation = -1.57155
 scale = Vector2(0.560061, 1)
 shape = SubResource("RectangleShape2D_vp4v2")
@@ -234,6 +234,7 @@ theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 22
 
 [node name="Menu" parent="Camera2D/CanvasLayer" unique_id=663331921 instance=ExtResource("8_xhu5d")]
+visible = false
 
 [node name="Leaderboard" parent="Camera2D/CanvasLayer" unique_id=1237193762 instance=ExtResource("8_jsmgm")]
 

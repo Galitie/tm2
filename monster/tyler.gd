@@ -50,8 +50,8 @@ func _physics_process(_delta: float) -> void:
 	if current_state == States.CHASING and (target_mon == null or target_mon.current_hp <= 0):
 		choose_new_state()
 	elif current_state == States.CHASING:
-		target_mon_state = target_mon.state_machine.current_state.name.to_lower()
 		direction = target_mon.global_position - global_position
+		target_mon_state = target_mon.state_machine.current_state.name.to_lower()
 		if direction.length() > 50 and target_mon.current_hp > 0:
 			velocity = direction.normalized() * move_speed
 		elif !target_mon_state.contains("block"):

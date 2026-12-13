@@ -143,5 +143,7 @@ func _on_button_pressed(button_index):
 		1:
 			if MonsterGeneration.current_skin == "default":
 				MonsterGeneration.SetSkin(player.monster, "loki")
+			elif MonsterGeneration.current_skin == "loki":
+				MonsterGeneration.SetSkin(player.monster, "doll")
 			else:
 				MonsterGeneration.SetSkin(player.monster, "default")

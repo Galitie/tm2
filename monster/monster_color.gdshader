@@ -1,26 +1,29 @@
+
 shader_type canvas_item;
 
-// Controlli RGB
+// RGB Controls
 uniform float red_factor : hint_range(0.0, 2.0) = 1.0;
 uniform float green_factor : hint_range(0.0, 2.0) = 1.0;
 uniform float blue_factor : hint_range(0.0, 2.0) = 1.0;
 
-// Controlli Saturazione, Contrasto, Luminosità e Hue
-uniform float saturation : hint_range(0.0, 2.0) = 1.0;    // Saturazione
-uniform float brightness : hint_range(-1.0, 1.0) = 0.0;  // Luminosità
-uniform float contrast : hint_range(0.0, 2.0) = 1.0;     // Contrasto
-uniform float hue_shift : hint_range(-1.0, 1.0) = 0.0;   // Shift Tonalità
-uniform float gamma : hint_range(0.1, 3.0) = 1.0;        // Gamma Correction
+// Saturation, Contrast, Brightness and Hue
+uniform float saturation : hint_range(0.0, 2.0) = 1.0;
+uniform float brightness : hint_range(-1.0, 1.0) = 0.0;
+uniform float contrast : hint_range(0.0, 2.0) = 1.0;
+uniform float hue_shift : hint_range(-1.0, 1.0) = 0.0;
+uniform float gamma : hint_range(0.1, 3.0) = 1.0;
 
-// Varying to capture built‑in COLOR (vertex_color × modulate × self_modulate)
+// Black protection
+uniform float black_threshold : hint_range(0.0, 0.3) = 0.70;
+
+// Capture original vertex color/modulate
 varying vec4 v_modulate;
 
 void vertex() {
-    // Store the incoming modulate*vertex_color for the fragment stage
     v_modulate = COLOR;
 }
 
-// Funzione per convertire da RGB a HSL
+// RGB to HSL
 vec3 rgb2hsl(vec3 color) {
     float max_color = max(max(color.r, color.g), color.b);
     float min_color = min(min(color.r, color.g), color.b);
@@ -49,7 +52,7 @@ vec3 rgb2hsl(vec3 color) {
     return vec3(hue, sat, lightness);
 }
 
-// Funzione per convertire da HSL a RGB
+// HSL to RGB
 vec3 hsl2rgb(vec3 hsl) {
     float hue = hsl.x;
     float sat = hsl.y;
@@ -60,6 +63,7 @@ vec3 hsl2rgb(vec3 hsl) {
     float x = chroma * (1.0 - abs(mod(h, 2.0) - 1.0));
 
     vec3 result;
+
     if      (h < 1.0) result = vec3(chroma, x, 0.0);
     else if (h < 2.0) result = vec3(x, chroma, 0.0);
     else if (h < 3.0) result = vec3(0.0, chroma, x);
@@ -72,28 +76,39 @@ vec3 hsl2rgb(vec3 hsl) {
 }
 
 void fragment() {
-    // Prendi il colore della texture
+    // Original texture color
     vec4 tex_color = texture(TEXTURE, UV);
 
-    // Modifica RGB
-    tex_color.r *= red_factor;
-    tex_color.g *= green_factor;
-    tex_color.b *= blue_factor;
+    // Check original brightness before modifications
+    float original_brightness = max(
+        max(tex_color.r, tex_color.g),
+        tex_color.b
+    );
 
-    // Converte il colore in HSL e applica shift/saturazione
-    vec3 hsl = rgb2hsl(tex_color.rgb);
-    hsl.x = mod(hsl.x + hue_shift, 1.0);
-    hsl.y *= saturation;
+    // Preserve black and near-black pixels
+    if (original_brightness <= black_threshold) {
+        COLOR = vec4(tex_color.rgb, tex_color.a) * v_modulate;
+    } else {
+        // Modify RGB
+        tex_color.r *= red_factor;
+        tex_color.g *= green_factor;
+        tex_color.b *= blue_factor;
 
-    // Riconverti in RGB
-    vec3 final_rgb = hsl2rgb(hsl);
+        // Convert to HSL
+        vec3 hsl = rgb2hsl(tex_color.rgb);
 
-    // Applica Luminosità e Contrasto
-    final_rgb = final_rgb * contrast + vec3(brightness);
+        hsl.x = mod(hsl.x + hue_shift, 1.0);
+        hsl.y *= saturation;
 
-    // Applica la correzione gamma
-    final_rgb = pow(final_rgb, vec3(gamma));
+        // Convert back to RGB
+        vec3 final_rgb = hsl2rgb(hsl);
 
-    // Ripristina il modulate originale
-    COLOR = vec4(final_rgb, tex_color.a) * v_modulate;
+        // Brightness and contrast
+        final_rgb = final_rgb * contrast + vec3(brightness);
+
+        // Gamma correction
+        final_rgb = pow(max(final_rgb, vec3(0.0)), vec3(gamma));
+
+        COLOR = vec4(final_rgb, tex_color.a) * v_modulate;
+    }
 }

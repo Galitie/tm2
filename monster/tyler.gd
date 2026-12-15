@@ -183,5 +183,6 @@ func summon():
 		play_audio("uid://6y3jopvj742b")
 		await anim_player.animation_finished
 		anim_player.play("tyler_throw")
+		play_audio("uid://drv4tvxa7hl2v", -5.0)
 		await anim_player.animation_finished
 		choose_new_state()

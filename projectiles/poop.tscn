@@ -266,6 +266,6 @@ one_shot = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2017009191]
 stream = ExtResource("5_3qwmj")
-volume_db = -20.0
+volume_db = -10.0
 
 [connection signal="timeout" from="Lifetime" to="." method="_on_lifetime_timeout"]

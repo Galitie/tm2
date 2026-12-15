@@ -6,6 +6,7 @@ var total_rounds : int = 7
 @export var debug_mode : bool = true
 @export var start_in_fight_mode : bool
 @export var override_sudden_death_time : float
+@export var override_rerolls : int
 @export var disable_customizer : bool
 
 @onready var players : Array[Node]
@@ -271,7 +272,10 @@ func set_upgrade_mode():
 			player.monster.target_point = player.upgrade_pos
 			player.place = 1
 			player.upgrade_points = 3
-			player.rerolls = 3
+			if override_rerolls > 0 and debug_mode:
+				player.rerolls = override_rerolls
+			else:
+				player.rerolls = 3
 	if current_round == total_rounds - 1:
 		round_label.add_theme_color_override("font_color", Color.RED)
 		round_label.text = " FINAL UPGRADE ROUND"
@@ -302,11 +306,11 @@ func set_upgrade_mode():
 	upgrade_menu.visible = true
 
 
-func transition_audio(dest_uid: String, length: float = 1.0) -> void:
+func transition_audio(dest_uid: String, length: float = 1.0, decibels: float = -10.0) -> void:
 	await get_tree().create_tween().tween_property(audio_player_loop, "volume_db", -40.0, length).finished
 	audio_player_loop.stream = load(dest_uid)
 	audio_player_loop.play()
-	await get_tree().create_tween().tween_property(audio_player_loop, "volume_db", -10.0, length).finished
+	await get_tree().create_tween().tween_property(audio_player_loop, "volume_db", decibels, length).finished
 
 
 func set_fight_mode():
@@ -315,7 +319,7 @@ func set_fight_mode():
 	upgrade_menu.pause_all_inputs()
 	upgrade_menu.visible = false
 	if Globals.stage_selected == Globals.STAGE_OPTIONS.UNDERDARK:
-		transition_audio("uid://dgics6jo30l2i", .5)
+		transition_audio("uid://dgics6jo30l2i", .5, -20.0)
 	else:
 		transition_audio("uid://mysomdex1y7k", .5)
 	reset_specials_text()
@@ -410,6 +414,8 @@ func _on_round_over_delay_timer_timeout():
 			player.rerolls = rerolls + player.bonus_rerolls
 
 		for player in players:
+			if override_rerolls > 0 and debug_mode:
+				player.rerolls = override_rerolls
 			if player.randomize_upgrade_points:
 				player.upgrade_points = randi_range(1, 6)
 			else:

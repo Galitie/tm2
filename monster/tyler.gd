@@ -24,6 +24,7 @@ var walk_audio : String = "res://sounds/tyler_walk.ogg"
 
 var target_mon : Monster = null
 var target_mon_state
+var is_summoned = false
 
 func _ready():
 	add_to_group("DepthEntity")
@@ -35,7 +36,9 @@ func _ready():
 	canvas.material.set_shader_parameter("outer_color", monster.player_color)
 	velocity = Vector2.ZERO
 	move_speed = monster.move_speed * 1.25
-	set_state(States.UPGRADE)
+	play_audio("uid://bfa4vnx1wdfxm", 10.00)
+	
+
 
 func _physics_process(_delta: float) -> void:
 	monster_state = monster.state_machine.current_state.name.to_lower()
@@ -169,4 +172,16 @@ func _get_targetable_monsters() -> Array[CharacterBody2D]:
 func get_caffinated():
 	weights = [.5,0,1,0,0,0,.5,0]
 	$canvas/BODY/ITEM.visible = true
-	
+
+
+func summon():
+	if is_summoned:
+		player.tyler.set_state(5) #Fightmode
+	else:
+		anim_player.play("summon")
+		await get_tree().create_timer(1.5).timeout
+		play_audio("uid://6y3jopvj742b")
+		await anim_player.animation_finished
+		anim_player.play("tyler_throw")
+		await anim_player.animation_finished
+		choose_new_state()

@@ -336,7 +336,7 @@ func set_fight_mode():
 		monster.target_point = player.fight_pos
 		monster.state_machine.transition_state("fightstart")
 		if player.tyler != null:
-			player.tyler.set_state(5) #Fightmode
+			player.tyler.summon()
 	sudden_death_timer.start()
 
 
@@ -702,9 +702,9 @@ func handle_game_over():
 		print("It's a tie!")
 		$Camera2D/CanvasLayer/WinnersLabel.text = "THERE'S A TIE!"
 		$Camera2D/CanvasLayer/WinnersLabel.show()
-		await get_tree().create_timer(2.5).timeout
+		await get_tree().create_timer(3).timeout
 		$Camera2D/CanvasLayer/WinnersLabel.hide()
-		$SuddenDeathTimer.wait_time = .5
+		$SuddenDeathTimer.wait_time = 1
 		set_fight_mode()
 		for player in players:
 			player.monster.target_point = player.fight_pos
@@ -752,7 +752,7 @@ func spawn_tyler(monster):
 	var tyler = preload("uid://qf1fks1c7rcv").instantiate()
 	tyler.monster = monster
 	monster.player.tyler = tyler
-	tyler.global_position = monster.poop_checker.global_position
+	tyler.global_position = monster.player.fight_pos + Vector2(125,0)
 	add_child(tyler)
 
 func clean_up_screen():

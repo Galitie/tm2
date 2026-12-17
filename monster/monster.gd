@@ -477,9 +477,7 @@ func send_flying(attacker: Node) -> void:
 	mod_monster(Color("ff0e1b"))
 	sent_flying = true
 	state_machine.transition_state("knockedout")
-	audio_player.pitch_scale = 1.0
-	audio_player.stream = load("uid://dfjgpdho3lcvd")
-	audio_player.play()
+	play_generic_sound("uid://dfjgpdho3lcvd")
 	var attacker_position: Vector2
 	if attacker != null:
 		attacker_position = attacker.global_position

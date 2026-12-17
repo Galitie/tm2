@@ -653,11 +653,11 @@ libraries/ = SubResource("AnimationLibrary_k1bq2")
 libraries/ = SubResource("AnimationLibrary_k1bq2")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=11357869]
-process_mode = 3
+process_mode = 1
 stream = ExtResource("23_6py8i")
 
 [node name="UnicornTime" type="AudioStreamPlayer" parent="." unique_id=354669656]
-process_mode = 3
+process_mode = 1
 stream = ExtResource("38_s4r8n")
 
 [node name="ZombieTimer" type="Timer" parent="." unique_id=2064854328]

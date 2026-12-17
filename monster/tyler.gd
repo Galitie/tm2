@@ -185,4 +185,5 @@ func summon():
 		anim_player.play("tyler_throw")
 		play_audio("uid://drv4tvxa7hl2v", -5.0)
 		await anim_player.animation_finished
+		is_summoned = true
 		choose_new_state()

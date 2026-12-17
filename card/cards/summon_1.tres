@@ -9,7 +9,7 @@
 [resource]
 script = ExtResource("4_4trrr")
 card_name = "RITUAL CHANT"
-description = "Start the ritual to SUMMON a special creature"
+description = "Start a multi-part ritual to SUMMON a very special and EVIL creature"
 Type = "passive"
 state_id = "summon_1"
 unique = true

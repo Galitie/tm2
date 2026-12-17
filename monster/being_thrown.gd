@@ -36,6 +36,10 @@ func Update(delta:float):
 
 
 func Exit():
+	var root: Node2D = monster.get_node("root")
+	var s: Vector2 = root.scale
+	s.x = abs(s.x)
+	root.scale = s
 	throw = false
 	hit_ground = false
 	monster.rotation_degrees = 0

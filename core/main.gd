@@ -31,7 +31,8 @@ var current_mode : Modes
 @onready var round_label : Label = $Camera2D/CanvasLayer/RoundLabel
 @onready var rankings : Label = $Camera2D/CanvasLayer/Rankings
 var current_knocked_out_monsters : Array[Monster] = []
-enum Modes {FIGHT, UPGRADE, CUSTOMIZE, GAME_END}
+enum Modes {FIGHT, UPGRADE, CUSTOMIZE, GAME_END, PAUSED}
+var previous_mode : Modes
 
 var ready_players : Array[Node] = []
 var winners = []
@@ -57,8 +58,13 @@ func _physics_process(_delta: float) -> void:
 			if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_Y):
 				var leaderboard = get_tree().get_first_node_in_group("Leaderboard")
 				leaderboard.toggle_leaderboard()
-		
-
+	for player in players:
+		if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_START):
+			if !debug_mode and (current_mode == Modes.FIGHT or current_mode == Modes.UPGRADE):
+				$Camera2D/CanvasLayer/PauseMenu.show()
+				previous_mode = current_mode
+				current_mode = Modes.PAUSED
+				pause_game()
 
 func debug_stuff():
 	if Input.is_action_just_pressed("ui_accept") and current_mode == Modes.FIGHT:
@@ -105,7 +111,7 @@ func SortByY(a, b):
 	return a.global_position.y < b.global_position.y
 
 
-func _unpause() -> void:
+func unpause() -> void:
 	get_tree().paused = false
 
 
@@ -130,6 +136,7 @@ func _ready():
 	Globals.load_game()
 	transition_audio("uid://bgdq7m0i3hjva", 0.0)
 
+
 func set_up_game():
 	# Generate player nodes off of player states
 	if Globals.game_length != -1:
@@ -149,7 +156,7 @@ func set_up_game():
 		counter += 1
 	$Camera2D/CanvasLayer/CustomizeMenu.set_customize_panels(players)
 	upgrade_menu.set_upgrade_panels(players)
-	$PauseTimer.timeout.connect(_unpause)
+	$PauseTimer.timeout.connect(unpause)
 	
 	sudden_death_label.visible = false;
 	sudden_death_label.scale = Vector2(4.0, 4.0)
@@ -232,6 +239,7 @@ func _process(_delta):
 		get_tree().change_scene_to_packed(load("uid://cnviuf3qmq26f"))
 
 
+
 func count_death(monster: Monster):
 	monster.remove_from_group("DepthEntity")
 	monster.z_index = -1
@@ -244,8 +252,7 @@ func count_death(monster: Monster):
 		for winner in monsters:
 			if !current_knocked_out_monsters.has(winner):
 				winner.state_machine.transition_state("dance")
-		$AudioStreamPlayerSingle.stream = load("uid://clrn10gshrneo")
-		$AudioStreamPlayerSingle.play()
+		play_audio("uid://clrn10gshrneo")
 		$RoundOverDelayTimer.start()
 
 
@@ -306,11 +313,28 @@ func set_upgrade_mode():
 	upgrade_menu.visible = true
 
 
-func transition_audio(dest_uid: String, length: float = 1.0, decibels: float = -10.0) -> void:
-	await get_tree().create_tween().tween_property(audio_player_loop, "volume_db", -40.0, length).finished
-	audio_player_loop.stream = load(dest_uid)
-	audio_player_loop.play()
-	await get_tree().create_tween().tween_property(audio_player_loop, "volume_db", decibels, length).finished
+func transition_audio(dest_uid: String, length: float = 1.0, decibels: float = -10.0, loop : bool = true) -> void:
+	if loop:
+		await get_tree().create_tween().tween_property(audio_player_loop, "volume_db", -40.0, length).finished
+		audio_player_loop.stream = load(dest_uid)
+		audio_player_loop.play()
+		await get_tree().create_tween().tween_property(audio_player_loop, "volume_db", decibels, length).finished
+	else:
+		await get_tree().create_tween().tween_property(audio_player_single, "volume_db", -40.0, length).finished
+		audio_player_single.stream = load(dest_uid)
+		audio_player_single.play()
+		await get_tree().create_tween().tween_property(audio_player_single, "volume_db", decibels, length).finished
+
+
+func play_audio(uid: String, decibels: float = 0.00, loop : bool = false) -> void:
+	if loop:
+		audio_player_loop.stream = load(uid)
+		audio_player_loop.volume_db = decibels
+		audio_player_loop.play()
+	else:
+		audio_player_single.stream = load(uid)
+		audio_player_single.volume_db = decibels
+		audio_player_single.play()
 
 
 func set_fight_mode():
@@ -346,10 +370,7 @@ func set_fight_mode():
 
 func _on_sudden_death_timer_timeout():
 	camera_tracking = true
-	
-	audio_player_loop.stream = load("uid://bnd7vmemesdbl")
-	audio_player_loop.play()
-	
+	play_audio("uid://bnd7vmemesdbl", -10, true)
 	get_tree().create_tween().tween_property(sudden_death_overlay.material, "shader_parameter/Radius", SUDDEN_DEATH_MAX_RADIUS, 0.8).set_trans(Tween.TRANS_EXPO)
 	get_tree().create_tween().tween_property(camera, "zoom", Vector2(1.2, 1.2), 0.8).set_trans(Tween.TRANS_ELASTIC)
 	get_tree().create_tween().tween_property(sudden_death_label, "visible", true, 0.0).set_delay(0.4)
@@ -459,7 +480,7 @@ func card_pressed(card : Sprite2D, acc_index : int, input, button): #on_button_p
 			partNode.modulate.a = 1.0
 	#var unlocked_resources : Array[Resource] = card.upgrade_panel.unlocked_resources
 	var happy_sound = ["uid://dju77651l0qbv","uid://by8rfciifsp1s", "uid://2yqvlh6m3kkq", "uid://cteyv777ns8ie"].pick_random()
-	player.monster.play_generic_sound(happy_sound, -1)
+	player.monster.play_generic_sound(happy_sound, -10)
 	player.upgrade_points -= 1
 	card.upgrade_panel.set_upgrade_text()
 	apply_card_resource_effects(card.chosen_resource, player)
@@ -685,8 +706,7 @@ func handle_game_over():
 	if winners.size() == 1:
 		$GameEndParticles.emitting = true
 		winners[0].monster.winner_particles.emitting = true
-		$AudioStreamPlayerSingle.stream = load("uid://clrn10gshrneo")
-		$AudioStreamPlayerSingle.play()
+		play_audio("uid://clrn10gshrneo", 0)
 		round_label.hide()
 		$Camera2D/CanvasLayer/Specials.hide()
 		$Camera2D/CanvasLayer/WinnersLabel.text = "WINNER!! Press START to play again"

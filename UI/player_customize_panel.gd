@@ -136,6 +136,9 @@ func _on_button_pressed(button_index):
 				
 		3:
 			waiting_for_ready_up = true
+			player.monster.animation_player.play("upgrade_react")
+			var happy_sound = ["uid://dju77651l0qbv","uid://by8rfciifsp1s", "uid://2yqvlh6m3kkq", "uid://cteyv777ns8ie"].pick_random()
+			player.monster.play_generic_sound(happy_sound, -10)
 			finished_customizing.emit(player)
 			new_stylebox_normal.bg_color = Color.GREEN
 			done_text.text = "Please Wait..."

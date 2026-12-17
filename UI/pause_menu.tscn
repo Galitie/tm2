@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://bd45xontdwixt"]
 
+[ext_resource type="Theme" uid="uid://dh465xlsj7ugx" path="res://UI/Theme.tres" id="1_jfm1e"]
 [ext_resource type="Script" uid="uid://c4tyo4by5uhge" path="res://UI/pause_menu.gd" id="1_ltd3m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ge7io"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [node name="PauseMenu" type="Control" unique_id=1749732691]
 layout_mode = 3
@@ -11,6 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_jfm1e")
 script = ExtResource("1_ltd3m")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1494996627]
@@ -56,10 +62,12 @@ size_flags_vertical = 0
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Button3" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/Vbox/VBoxContainer2" unique_id=1706922489]
+[node name="Continue" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/Vbox/VBoxContainer2" unique_id=1706922489]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../../VBoxContainer/Quit")
+focus_neighbor_bottom = NodePath("../VolumeSlider")
 text = "Continue"
 
 [node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Vbox/VBoxContainer2" unique_id=1288223420]
@@ -69,6 +77,8 @@ horizontal_alignment = 1
 
 [node name="VolumeSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/Vbox/VBoxContainer2" unique_id=2139645031]
 layout_mode = 2
+focus_neighbor_top = NodePath("../Continue")
+focus_neighbor_bottom = NodePath("../../VBoxContainer/Restart")
 step = 10.0
 value = 100.0
 tick_count = 10
@@ -84,10 +94,14 @@ alignment = 2
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../../VBoxContainer2/VolumeSlider")
+focus_neighbor_bottom = NodePath("../Quit")
 text = "Restart Game"
 
 [node name="Quit" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/Vbox/VBoxContainer" unique_id=1983076952]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../Restart")
+focus_neighbor_bottom = NodePath("../../VBoxContainer2/Continue")
 text = "Quit Game"

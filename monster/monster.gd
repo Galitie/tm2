@@ -46,12 +46,12 @@ var player : Player
 @onready var poison_particles = $PoisonParticles
 var rainbow_tween : Tween
 var rainbow_colors = [
-	Color("ff0e1b"), # Red
-	Color("ff8c0e"), # Orange
-	Color("ffff0e"), # Yellow
-	Color("6bff7d"), # Green
-	Color("3467ff"), # Blue
-	Color("a335ff")  # Purple
+	Color("ff0e1b"),
+	Color("ff8c0e"),
+	Color("ffff0e"),
+	Color("6bff7d"),
+	Color("3467ff"),
+	Color("a335ff") 
 ]
 
 

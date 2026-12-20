@@ -12,6 +12,7 @@ var total_rounds : int = 7
 @onready var players : Array[Node]
 @onready var monsters: Array[Monster]
 @onready var upgrade_menu : Node = $Camera2D/CanvasLayer/UpgradePanel
+@onready var pause_menu : Node = $Camera2D/CanvasLayer/PauseMenu
 @onready var sudden_death_label: RichTextLabel = $Camera2D/CanvasLayer/SuddenDeathLabel
 @onready var sudden_death_timer: Timer = $SuddenDeathTimer
 @onready var background = $Background
@@ -45,6 +46,15 @@ func _init():
 
 
 func _physics_process(_delta: float) -> void:
+	for player in players:
+		if !debug_mode and (current_mode == Modes.FIGHT or current_mode == Modes.UPGRADE or current_mode == Modes.GAME_END):
+			if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_START):
+				pause_menu.show()
+				previous_mode = current_mode
+				current_mode = Modes.PAUSED
+				pause_menu.input_paused = false
+				pause_menu.audio_player.play()
+				pause_game()
 	listen_for_special_trigger()
 	# Sort monsters by Y position every second (for performance reasons)
 	await get_tree().create_timer(1.0).timeout
@@ -58,13 +68,6 @@ func _physics_process(_delta: float) -> void:
 			if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_Y):
 				var leaderboard = get_tree().get_first_node_in_group("Leaderboard")
 				leaderboard.toggle_leaderboard()
-	for player in players:
-		if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_START):
-			if !debug_mode and (current_mode == Modes.FIGHT or current_mode == Modes.UPGRADE):
-				$Camera2D/CanvasLayer/PauseMenu.show()
-				previous_mode = current_mode
-				current_mode = Modes.PAUSED
-				pause_game()
 
 func debug_stuff():
 	if Input.is_action_just_pressed("ui_accept") and current_mode == Modes.FIGHT:

@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://dh465xlsj7ugx" path="res://UI/Theme.tres" id="1_jfm1e"]
 [ext_resource type="Script" uid="uid://c4tyo4by5uhge" path="res://UI/pause_menu.gd" id="1_ltd3m"]
+[ext_resource type="AudioStream" uid="uid://cna6kybw6lt4g" path="res://sounds/menu_move.ogg" id="3_03fe5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ge7io"]
 corner_radius_top_left = 20
@@ -9,7 +10,7 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[node name="PauseMenu" type="Control" unique_id=1749732691]
+[node name="PauseMenu" type="Control" unique_id=1749732691 node_paths=PackedStringArray("audio_player")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,6 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_jfm1e")
 script = ExtResource("1_ltd3m")
+audio_player = NodePath("AudioPlayer")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1494996627]
 layout_mode = 1
@@ -49,6 +51,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Vbox/VBoxContainer3" unique_id=395275134]
 layout_mode = 2
 size_flags_vertical = 0
+theme_override_font_sizes/font_size = 40
 text = "Pause Menu"
 horizontal_alignment = 1
 
@@ -63,6 +66,7 @@ theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Continue" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/Vbox/VBoxContainer2" unique_id=1706922489]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -76,11 +80,13 @@ text = "Volume"
 horizontal_alignment = 1
 
 [node name="VolumeSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/Vbox/VBoxContainer2" unique_id=2139645031]
+unique_name_in_owner = true
 layout_mode = 2
 focus_neighbor_top = NodePath("../Continue")
 focus_neighbor_bottom = NodePath("../../VBoxContainer/Restart")
-step = 10.0
-value = 100.0
+max_value = 1.0
+step = 0.1
+value = 1.0
 tick_count = 10
 ticks_on_borders = true
 ticks_position = 3
@@ -91,6 +97,7 @@ size_flags_vertical = 0
 alignment = 2
 
 [node name="Restart" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/Vbox/VBoxContainer" unique_id=1968773929]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -99,9 +106,15 @@ focus_neighbor_bottom = NodePath("../Quit")
 text = "Restart Game"
 
 [node name="Quit" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/Vbox/VBoxContainer" unique_id=1983076952]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_neighbor_top = NodePath("../Restart")
 focus_neighbor_bottom = NodePath("../../VBoxContainer2/Continue")
 text = "Quit Game"
+
+[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1898884446]
+stream = ExtResource("3_03fe5")
+
+[connection signal="value_changed" from="CenterContainer/PanelContainer/MarginContainer/Vbox/VBoxContainer2/VolumeSlider" to="." method="_on_volume_slider_value_changed"]

@@ -15,13 +15,12 @@ func _ready():
 
 func _physics_process(_delta: float) -> void:
 	if !input_paused:
-		button_array[current_position_in_menu].grab_focus()
 		for player in Globals.game.players:
 			var dpad_vertical_input: int =  Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_DPAD_DOWN) - Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_DPAD_UP)
 			var dpad_horizontal_input: int =  Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_DPAD_RIGHT) - Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_DPAD_LEFT)
-			#if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_START) or Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_B):
-				#unpause_game()
-				# This caused the menu to quickly open then close lol
+			if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_B):
+				audio_player.play()
+				unpause_game()
 			if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_DPAD_DOWN) || Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_DPAD_UP):
 				current_position_in_menu += dpad_vertical_input
 				if current_position_in_menu <= -1:

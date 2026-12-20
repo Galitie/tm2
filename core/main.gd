@@ -47,7 +47,7 @@ func _init():
 
 func _physics_process(_delta: float) -> void:
 	for player in players:
-		if !debug_mode and (current_mode == Modes.FIGHT or current_mode == Modes.UPGRADE or current_mode == Modes.GAME_END):
+		if !debug_mode and (current_mode == Modes.FIGHT or current_mode == Modes.UPGRADE):
 			if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_START):
 				pause_menu.show()
 				previous_mode = current_mode

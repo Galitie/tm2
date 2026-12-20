@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("4_1c3he")
 card_name = "BUBBLE GUTS"
-description = "You nasty. When BITTEN add another stack of POISON"
+description = "You nasty. When BITTEN add a THIRD STACK of POISON and PROCs even faster"
 Type = "immediate"
 state_id = "poison_blood_3"
 unique = true

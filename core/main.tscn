@@ -251,7 +251,7 @@ process_mode = 2
 visible = false
 
 [node name="AudioStreamPlayerLoop" type="AudioStreamPlayer" parent="." unique_id=91331467]
-process_mode = 1
+process_mode = 3
 stream = ExtResource("8_vivmo")
 parameters/looping = true
 

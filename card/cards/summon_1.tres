@@ -17,4 +17,7 @@ parts_and_acc = Array[ExtResource("1_5te5w")]([ExtResource("2_5te5w"), ExtResour
 attribute_1 = 4
 attribute_label_1 = "REROLL"
 attribute_amount_1 = 1
+attribute_2 = 1
+attribute_label_2 = "HP"
+attribute_amount_2 = 2
 unlocked_cards = Array[ExtResource("4_4trrr")]([ExtResource("5_j8fa7")])

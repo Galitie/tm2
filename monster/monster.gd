@@ -40,6 +40,7 @@ var player : Player
 @onready var slime_timer = $SlimeTimer
 @onready var poison_timer = $PoisonTimer
 @onready var audio_player = $AudioStreamPlayer
+@onready var paused_audio_player = $PlayDuringPause
 @onready var aura = $aura
 @onready var winner_particles = $WinnerParticles
 @onready var rainbow_particles = %RainbowEffect
@@ -124,11 +125,11 @@ func _physics_process(_delta):
 
 
 func _on_hurtbox_area_entered(area):
-	if $UnicornTimer.time_left > 0:
+	current_state = state_machine.current_state.name.to_lower()
+	if $UnicornTimer.time_left > 0 or current_state.contains("thrown"):
 		return
 	var attacker: Node
 	if area != hitbox:
-		current_state = state_machine.current_state.name.to_lower()
 		if current_state.contains("block"):
 			attacker = area.get_parent().get_parent()
 			if area.is_in_group("Attack"):
@@ -219,8 +220,10 @@ func take_damage(attacker = null, current_state : String = "", ignore_crit: bool
 						attacker.poison_stack = 1
 					if player.poison_more and !player.poison_blood_3:
 						attacker.poison_stack = 2
+						$PoisonTimer.wait_time = 8
 					if player.poison_blood_3:
 						attacker.poison_stack = 3
+						$PoisonTimer.wait_time = 6
 					attacker.get_poisoned()
 		#TODO: Currently a bug that if someone else is doing a mirror block
 		# but I have thorns, I am thorning myself over my own attack!
@@ -448,6 +451,13 @@ func play_generic_sound(uid: String, volume_db: float = 0.0) -> void:
 	await audio_player.finished
 	audio_player.pitch_scale = 1.0
 
+func play_during_pause_sound(uid: String, volume_db: float = 0.0):
+	paused_audio_player.stream = load(uid)
+	paused_audio_player.pitch_scale = randf_range(0.8, 1.2)
+	paused_audio_player.volume_db = volume_db
+	paused_audio_player.play()
+	await paused_audio_player.finished
+	paused_audio_player.pitch_scale = 1.0
 
 func thorn_effect() -> void:
 	play_generic_sound("uid://can2y656sbycd", -5.0)
@@ -477,13 +487,13 @@ func send_flying(attacker: Node) -> void:
 	mod_monster(Color("ff0e1b"))
 	sent_flying = true
 	state_machine.transition_state("knockedout")
-	play_generic_sound("uid://dfjgpdho3lcvd")
 	var attacker_position: Vector2
 	if attacker != null:
 		attacker_position = attacker.global_position
 	else:
 		attacker_position = global_position
 	knockback = (global_position - attacker_position).normalized().x
+	play_during_pause_sound("uid://dfjgpdho3lcvd")
 	Globals.game.freeze_frame(self)
 	await get_tree().create_timer(1).timeout
 	Controller.Vibrate(player.controller_port, 1, 1, .75)

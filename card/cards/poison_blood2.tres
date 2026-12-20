@@ -9,7 +9,7 @@
 [resource]
 script = ExtResource("4_c1pj2")
 card_name = "SEPTICEMIA"
-description = "Add an additional stack of POISON with your shitty blood to BITE-y enemies"
+description = "When BITTEN, add an additional stack of POISON that PROCs faster"
 Type = "immediate"
 state_id = "poison_more"
 unique = true

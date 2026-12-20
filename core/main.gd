@@ -237,10 +237,8 @@ func _process(_delta):
 			set_fight_mode()
 		else:
 			set_upgrade_mode()
-	#TODO: Make a real game end scene, placeholder for playtesting
 	if current_mode == Modes.GAME_END and Input.is_action_just_pressed("ui_accept"):
 		get_tree().change_scene_to_packed(load("uid://cnviuf3qmq26f"))
-
 
 
 func count_death(monster: Monster):
@@ -316,30 +314,6 @@ func set_upgrade_mode():
 	upgrade_menu.visible = true
 
 
-func transition_audio(dest_uid: String, length: float = 1.0, decibels: float = -10.0, loop : bool = true) -> void:
-	if loop:
-		await get_tree().create_tween().tween_property(audio_player_loop, "volume_db", -40.0, length).finished
-		audio_player_loop.stream = load(dest_uid)
-		audio_player_loop.play()
-		await get_tree().create_tween().tween_property(audio_player_loop, "volume_db", decibels, length).finished
-	else:
-		await get_tree().create_tween().tween_property(audio_player_single, "volume_db", -40.0, length).finished
-		audio_player_single.stream = load(dest_uid)
-		audio_player_single.play()
-		await get_tree().create_tween().tween_property(audio_player_single, "volume_db", decibels, length).finished
-
-
-func play_audio(uid: String, decibels: float = 0.00, loop : bool = false) -> void:
-	if loop:
-		audio_player_loop.stream = load(uid)
-		audio_player_loop.volume_db = decibels
-		audio_player_loop.play()
-	else:
-		audio_player_single.stream = load(uid)
-		audio_player_single.volume_db = decibels
-		audio_player_single.play()
-
-
 func set_fight_mode():
 	current_mode = Modes.FIGHT
 	current_round += 1
@@ -369,6 +343,30 @@ func set_fight_mode():
 		if player.tyler != null:
 			player.tyler.summon()
 	sudden_death_timer.start()
+
+
+func transition_audio(dest_uid: String, length: float = 1.0, decibels: float = -10.0, loop : bool = true) -> void:
+	if loop:
+		await get_tree().create_tween().tween_property(audio_player_loop, "volume_db", -40.0, length).finished
+		audio_player_loop.stream = load(dest_uid)
+		audio_player_loop.play()
+		await get_tree().create_tween().tween_property(audio_player_loop, "volume_db", decibels, length).finished
+	else:
+		await get_tree().create_tween().tween_property(audio_player_single, "volume_db", -40.0, length).finished
+		audio_player_single.stream = load(dest_uid)
+		audio_player_single.play()
+		await get_tree().create_tween().tween_property(audio_player_single, "volume_db", decibels, length).finished
+
+
+func play_audio(uid: String, decibels: float = 0.00, loop : bool = false) -> void:
+	if loop:
+		audio_player_loop.stream = load(uid)
+		audio_player_loop.volume_db = decibels
+		audio_player_loop.play()
+	else:
+		audio_player_single.stream = load(uid)
+		audio_player_single.volume_db = decibels
+		audio_player_single.play()
 
 
 func _on_sudden_death_timer_timeout():
@@ -784,6 +782,7 @@ func spawn_tyler(monster):
 	tyler.global_position = monster.player.fight_pos + Vector2(125,0)
 	add_child(tyler)
 
+
 func clean_up_screen():
 	var items = get_tree().get_nodes_in_group("CleanUp")
 	for item in items:
@@ -856,4 +855,3 @@ func add_player_node(player_number):
 	monster.player = player_node
 	if Globals.stage_selected == Globals.STAGE_OPTIONS.UNDERDARK:
 		monster.light.show()
-	

@@ -83,13 +83,14 @@ func _physics_process(_delta):
 					player.monster.upgrade_label.text = previous_name
 					player.monster.mon_name = previous_name
 					mon_names.pop_back()
-			elif current_user_position_in_button_array == 2: #if current highlighted button is color
+
+		if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_B):
+			if current_user_position_in_button_array == 2: #if current highlighted button is color
 				if mon_colors.size() >= 2:
 					var previous_element = mon_colors.size() - 2
 					var previous_color = mon_colors[previous_element]
 					MonsterGeneration.RandomizeColor(player.monster, previous_color)
 					mon_colors.pop_back()
-
 
 
 func create_stylebox():

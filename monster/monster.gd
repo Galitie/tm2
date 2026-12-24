@@ -14,7 +14,7 @@ var damage_dealt_mult: float = 1.0
 var thorns : bool = false
 var poisoned : bool = false
 var poison_stack : int = 1
-enum attack_type {NONE, MONSTER, BOMB, PROJECTILE, THORN, SLIME, POISON, THROWN}
+enum attack_type {NONE, MONSTER, BOMB, PROJECTILE, THORN, SLIME, POISON, TYLER}
 var current_state : String
 
 var mon_name : String
@@ -138,13 +138,16 @@ func _on_hurtbox_area_entered(area):
 			elif (area.is_in_group("Projectile") or area.is_in_group("Slime")) and area.owner.monster == self:
 				return
 			# if it doesn't, do block stuff
-			elif area.is_in_group("Bomb") or area.is_in_group("Slime") or area.is_in_group("Bomb"):
+			elif area.is_in_group("Bomb") or area.is_in_group("Slime") or area.is_in_group("Bomb") or area.is_in_group("TylerAttack"):
 				take_damage(null, current_state, true)
 			return
 	
 		elif area.is_in_group("Attack"):
 			attacker = area.get_parent().get_parent()
 			take_damage(attacker, current_state, false, attack_type.MONSTER)
+		
+		elif area.is_in_group("TylerAttack") and area.get_parent().get_parent().monster != self:
+			take_damage(null, current_state, true, attack_type.TYLER)
 
 		elif area.is_in_group("Projectile") and area.owner.monster != self: #don't shoot self
 			attacker = area.owner.emitter
@@ -237,7 +240,7 @@ func take_damage(attacker = null, current_state : String = "", ignore_crit: bool
 		if damage == 0:
 			damage = 1
 		modify_hp(-damage)
-	elif type == attack_type.THROWN:
+	elif type == attack_type.TYLER:
 		if $UnicornTimer.time_left > 0:
 			return
 		damage = floori(current_hp / 2)

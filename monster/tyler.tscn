@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://qxmhsqqcjh0j" path="res://parts/tyler_legs.png" id="7_sfiuk"]
 [ext_resource type="Texture2D" uid="uid://c0k1ikirsikv0" path="res://parts/tyler_knocked_out_face.png" id="8_1qatr"]
 [ext_resource type="Texture2D" uid="uid://c1ooj55ibnx3m" path="res://parts/tyler_sleep_face_2.png" id="8_d88n7"]
+[ext_resource type="Texture2D" uid="uid://37x3x5loiqv8" path="res://parts/tyler_face_fire.png" id="8_k6v2h"]
 [ext_resource type="Texture2D" uid="uid://cnovuw3owe3el" path="res://parts/tyler_sleep_head.png" id="10_17ygk"]
 [ext_resource type="Texture2D" uid="uid://cse8xacpfawnb" path="res://parts/tyler_emote_empty.png" id="11_3bxml"]
 [ext_resource type="Texture2D" uid="uid://bi3viqdqft6ld" path="res://parts/tyler_sleep_body.png" id="11_75xdw"]
@@ -32,6 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://bm0ykd4b7jpxg" path="res://parts/summon_5.png" id="30_wp50l"]
 [ext_resource type="Texture2D" uid="uid://da1mojvb5lu7o" path="res://parts/summon_6.png" id="31_ix3ee"]
 [ext_resource type="Texture2D" uid="uid://d2rqsgeclchwp" path="res://parts/summon_7.png" id="32_ju5gg"]
+[ext_resource type="Texture2D" uid="uid://due42yqo54dl" path="res://effects/tyler_fire.png" id="33_77r2o"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y55vr"]
 resource_local_to_scene = true
@@ -54,6 +56,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_k6v2h")
+}],
+"loop": 1,
+"name": &"fire",
 "speed": 5.0
 }, {
 "frames": [{
@@ -124,7 +134,8 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1nwla"]
 size = Vector2(68, 71.405)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e6eiw"]
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_ugwyg"]
+points = PackedVector2Array(-15, 31, 176, 76, 165, -85, -17, -22)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1o7kg"]
 radius = 27.0
@@ -420,6 +431,30 @@ tracks/23/keys = {
 "update": 0,
 "values": [Vector2(0, -20)]
 }
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("../GarbageAttack:emitting")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_kecc1"]
 resource_name = "summon"
@@ -471,6 +506,106 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(0, -20), Vector2(-5, -15), Vector2(5, -20), Vector2(0, -20)]
+}
+
+[sub_resource type="Animation" id="Animation_18856"]
+resource_name = "tyler_garbage_attack"
+length = 3.5000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BODY/HEAD/HEAD_anim_offset:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.17567724, 0.2124469, 0.90566945, 0.9644839, 1.0098302, 1.0372145, 1.0722438, 1.0996281, 1.1284957, 1.15588, 1.1909091, 1.2182934, 1.2556803, 1.2830646, 1.3180938, 1.345478, 1.3743458, 1.4017301, 1.4367592, 1.4641435, 1.504528, 1.5319123, 1.5669417, 1.594326, 1.6231935, 1.6505778, 1.685607, 1.7129912, 1.7503781, 1.7777624, 1.8127916, 1.8401759, 1.8690436, 1.8964279, 1.931457, 1.9432318, 1.9588413, 2.011209, 2.121257),
+"transitions": PackedFloat32Array(1, 1, 1, 5.6568513, 0.35355353, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5.6568513, 0.35355353),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 0), Vector2(-1, 0.294), Vector2(0, 10), Vector2(0, -3), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(0, 0), Vector2(-1, 0), Vector2(0, 2), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BODY/HEAD/HEAD_anim_offset/GLASSES/GLASSES_anim_offset:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2096645, 1.3336627, 1.4111896, 2.3568914, 2.4891331, 2.6131315, 2.6902246, 2.8224666, 2.9464648, 3.09749, 3.2214885, 3.2985816, 3.4308236, 3.5548217),
+"transitions": PackedFloat32Array(1, 4.756828, 3.1383345, 1, 1, 4.756828, 3.1383345, 1, 4.756828, 3.1383345, 4.756828, 3.1383345, 1, 4.756828, 3.1383345),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 3), Vector2(0, -3), Vector2(0, 3), Vector2(0, 0), Vector2(0, 3), Vector2(0, -3), Vector2(0, 0), Vector2(0, 3), Vector2(0, -3), Vector2(0, 3), Vector2(0, -3), Vector2(0, 0), Vector2(0, 3), Vector2(0, -3)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BODY/HEAD/HEAD_anim_offset/HAIR/HAIR_anim_offset:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.2123837, 1.3363822, 1.3972354, 2.3568914, 2.4918525, 2.6158507, 2.6902246, 2.8251858, 2.9491842, 3.1002095, 3.2242076, 3.2985816, 3.4335427, 3.5575411),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 2), Vector2(0, -2), Vector2(0, 0), Vector2(0, 0), Vector2(0, 2), Vector2(0, -2), Vector2(0, 0), Vector2(0, 2), Vector2(0, -2), Vector2(0, 2), Vector2(0, -2), Vector2(0, 0), Vector2(0, 2), Vector2(0, -2)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BODY/ARMS/ARMS_anim_offset:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.1800119, 1.2717634, 2.3568914, 2.425775, 2.551232, 2.6902246, 2.7591083, 2.8845656, 3.034132, 3.159589, 3.2985816, 3.3674653, 3.4929225),
+"transitions": PackedFloat32Array(1, 0.3186402, 3.1383362, 1, 0.3186402, 3.1383362, 1, 0.3186402, 3.1383362, 0.3186402, 3.1383362, 1, 0.3186402, 3.1383362),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -1), Vector2(0, 3), Vector2(0, 0), Vector2(0, -1), Vector2(0, 3), Vector2(0, 0), Vector2(0, -1), Vector2(0, 3), Vector2(0, -1), Vector2(0, 3), Vector2(0, 0), Vector2(0, -1), Vector2(0, 3)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BODY/ITEM/ITEM_anim_offset:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0009983834, 1.1792134, 1.2707987, 2.3578897, 2.4249766, 2.5502675, 2.691223, 2.75831, 2.883601, 3.0333335, 3.1586244, 3.2995799, 3.366667, 3.491958),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -3), Vector2(0, 0), Vector2(0, 0), Vector2(0, -3), Vector2(0, 0), Vector2(0, 0), Vector2(0, -3), Vector2(0, 0), Vector2(0, -3), Vector2(0, 0), Vector2(0, 0), Vector2(0, -3), Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BODY/HEAD/HEAD_anim_offset/FACE/FACE_anim_offset/sprite:animation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0013040146, 1.355502, 2.6471887),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"default", &"fire", &"default"]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../GarbageAttack:emitting")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.010432117, 1.4011426, 2.5330982),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.011628398, 1.6051428, 2.476312, 2.5688608),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, true]
 }
 
 [sub_resource type="Animation" id="Animation_xf5tq"]
@@ -1113,6 +1248,7 @@ tracks/6/keys = {
 _data = {
 &"RESET": SubResource("Animation_sfiuk"),
 &"summon": SubResource("Animation_kecc1"),
+&"tyler_garbage_attack": SubResource("Animation_18856"),
 &"tyler_idle": SubResource("Animation_xf5tq"),
 &"tyler_knocked_out": SubResource("Animation_3bxml"),
 &"tyler_sleep": SubResource("Animation_d88n7"),
@@ -1148,6 +1284,31 @@ animations = [{
 "name": &"summon",
 "speed": 5.0
 }]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qcf7x"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_k6v2h"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.28627452)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_soe7q"]
+gradient = SubResource("Gradient_k6v2h")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ugwyg"]
+lifetime_randomness = 0.08
+particle_flag_disable_z = true
+spread = 23.941
+initial_velocity_max = 385.19
+angular_velocity_min = -26.810015
+angular_velocity_max = 279.30997
+gravity = Vector3(0, 0, 0)
+scale_min = 0.79999995
+scale_max = 1.1999999
+color_ramp = SubResource("GradientTexture1D_soe7q")
+anim_offset_max = 1.0
 
 [node name="tyler" type="CharacterBody2D" unique_id=458919185 groups=["Tyler"]]
 motion_mode = 1
@@ -1251,11 +1412,11 @@ visible = false
 position = Vector2(9.536743e-07, -5.702501)
 shape = SubResource("RectangleShape2D_1nwla")
 
-[node name="hitbox" type="Area2D" parent="canvas" unique_id=1490659660 groups=["Attack"]]
-visible = false
+[node name="Area2D" type="Area2D" parent="canvas" unique_id=631901913 groups=["TylerAttack"]]
 
-[node name="shape" type="CollisionShape2D" parent="canvas/hitbox" unique_id=1263921534]
-shape = SubResource("RectangleShape2D_e6eiw")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="canvas/Area2D" unique_id=2128076977]
+position = Vector2(38, -16)
+shape = SubResource("ConvexPolygonShape2D_ugwyg")
 disabled = true
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1253550565]
@@ -1285,5 +1446,15 @@ z_index = 999
 position = Vector2(0, -20)
 sprite_frames = SubResource("SpriteFrames_0cgxx")
 animation = &"summon"
+
+[node name="GarbageAttack" type="GPUParticles2D" parent="." unique_id=1240504347]
+material = SubResource("CanvasItemMaterial_qcf7x")
+position = Vector2(38, -16)
+emitting = false
+amount = 40
+texture = ExtResource("33_77r2o")
+lifetime = 0.61
+preprocess = 0.2
+process_material = SubResource("ParticleProcessMaterial_ugwyg")
 
 [connection signal="timeout" from="StateTimer" to="." method="_on_state_timer_timeout"]

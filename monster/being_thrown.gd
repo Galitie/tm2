@@ -37,7 +37,7 @@ func Update(delta: float):
 		hit_ground = false
 		monster.velocity = Vector2.ZERO
 		Controller.Vibrate(monster.player.controller_port, 1, 1, .50)
-		monster.take_damage(null, "", true, monster.attack_type.THROWN)
+		monster.take_damage(null, "", true, monster.attack_type.TYLER)
 
 
 func Exit():

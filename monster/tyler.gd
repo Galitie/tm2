@@ -184,8 +184,7 @@ func summon():
 		player.tyler.set_state(5) #Fightmode
 	else:
 		anim_player.play("summon")
-		await get_tree().create_timer(1.5).timeout
-		play_audio("uid://6y3jopvj742b")
+		play_audio("uid://bsbuisim3x65o")
 		await anim_player.animation_finished
 		anim_player.play("tyler_throw")
 		play_audio("uid://drv4tvxa7hl2v", -5.0)

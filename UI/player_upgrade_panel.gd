@@ -304,7 +304,10 @@ func setup_rerolls():
 
 func set_reroll_text() -> void:
 	reroll_button.get_node("Label").text = "[font_size=14]x[/font_size]" + "[font_size=26]" + str(player.rerolls) + " REROLL" + "[/font_size]"
-
+	if player.rerolls == 0:
+		reroll_button.modulate = Color(1,1,1, .25)
+	else:
+		reroll_button.modulate = Color(1,1,1, 1)
 
 func set_upgrade_text() -> void:
 	upgrade_title.get_node("Label").text = "[font_size=14]x[/font_size]" + "[font_size=26]" + str(player.upgrade_points) + " UPGRADE" + "[br]" + "POINTS"

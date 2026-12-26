@@ -42,7 +42,7 @@ func _ready() -> void:
 	fast_noise.noise_type = FastNoiseLite.TYPE_PERLIN
 	noise_texture.noise = fast_noise
 	material.set_shader_parameter("noiseTexture", noise_texture)
-	
+	banish.visible = false
 	z_index = deck_order
 
 
@@ -67,9 +67,11 @@ func select() -> void:
 	get_tree().create_tween().tween_method(func(value): material.set_shader_parameter("inset", value), 0.4, 0.0, 0.15)
 	get_tree().create_tween().tween_method(func(value): material.set_shader_parameter("shadow_offset", value), Vector2(-10.0, -10.0), Vector2(-20.0, -20.0), 0.15)
 	get_tree().create_tween().tween_method(func(value): material.set_shader_parameter("blur_amount", value), 0.0, 1.5, 0.15)
-	set_banish_text()
+	_set_banish_text()
 	if upgrade_panel.player.banish_amount:
 		banish.visible = true
+	else:
+		banish.visible = false
 	
 	material.set_shader_parameter("rand_trans_power", 1.0)
 	z_index = 3
@@ -125,7 +127,7 @@ func change_text_style() -> void:
 			accessory_header.add_theme_color_override("font_outline_color", Color("c7dcba"))
 
 
-func set_banish_text():
+func _set_banish_text():
 	banish.text =  "[font_size=26]Ⓨ[/font_size]" + "[font_size=14]x[/font_size]" + str(upgrade_panel.player.banish_amount)  + "[br]" + "[font_size=16]" + "[br]" + "BANISH" + "[/font_size]"
 
 
@@ -137,7 +139,7 @@ func choose_card_resource(card_resource):
 	if selected:
 		banish.visible = (upgrade_panel.player.banish_amount > 0)
 	
-	set_banish_text()
+	_set_banish_text()
 	
 	var source_sprite: Sprite2D = $SubViewport/Sprite2D
 	if card_resource.is_special:
@@ -221,6 +223,8 @@ func hide_accessories(instant: bool = false) -> void:
 		accessory_panel.visible = false
 		if upgrade_panel.player.banish_amount:
 			banish.visible = true
+		else:
+			banish.visible = false
 		hide_text(false)
 		material.set_shader_parameter("y_rot", 0.0)
 		return
@@ -238,6 +242,8 @@ func hide_accessories(instant: bool = false) -> void:
 	accessory_panel.visible = false
 	if upgrade_panel.player.banish_amount:
 		banish.visible = true
+	else:
+		banish.visible = false
 	hide_text(false)
 	get_tree().create_tween().tween_method(func(value): material.set_shader_parameter("y_rot", value), -90.0, 0.0, 0.15)
 

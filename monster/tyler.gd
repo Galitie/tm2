@@ -10,16 +10,15 @@ var monster_state
 @onready var audio = $audio
 @onready var throw_position = $throw_position
 
-enum States {IDLE, NAPPING, FOLLOWING, KNOCKED_OUT, UPGRADE, FIGHT_START, CHASING, THROWING, FIRE_BREATHING}
+enum States {IDLE, NAPPING, FOLLOWING, KNOCKED_OUT, UPGRADE, FIGHT_START, CHASING, THROWING, FIRE_BREATHING} #Be careful changing the order
 var keys = ["IDLE", "NAPPING", "FOLLOWING", "KNOCKED_OUT", "UPGRADE", "FIGHT_START", "CHASING", "THROWING","FIRE_BREATHING"]
-var weights = [.5,.5,1,0,0,0,.5,0,.5]
+var weights = [.5,.5,1,0,0,0,.5,0,.5] #Be careful changing the order
 var current_state : States = States.IDLE
 var rng = RandomNumberGenerator.new()
 var nap_time: float = 5
 
 var direction
 var move_speed
-
 var walk_audio : String = "res://sounds/tyler_walk.ogg"
 
 var target_mon : Monster = null
@@ -37,7 +36,6 @@ func _ready():
 	velocity = Vector2.ZERO
 	move_speed = monster.move_speed * 1.25
 	play_audio("uid://bfa4vnx1wdfxm", 10.00)
-	
 
 
 func _physics_process(_delta: float) -> void:
@@ -153,7 +151,7 @@ func play_audio(audio_ref : String, db : float = 0.0, pitch : bool = false, loop
 		audio.stream.loop = false
 	audio.volume_db = db
 	if pitch:
-		audio.pitch_scale = randf_range(0.8, 1.2)
+		audio.pitch_scale = randf_range(0.7, 1.5)
 	else:
 		audio.pitch_scale = 1
 	audio.play()
@@ -180,7 +178,7 @@ func _get_targetable_monsters() -> Array[CharacterBody2D]:
 	return targetable
 
 func get_caffinated():
-	weights = [.5,0,1,0,0,0,.5,0,.5]
+	weights[1] = 0
 	$canvas/BODY/ITEM.visible = true
 
 

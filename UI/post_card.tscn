@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://cbeuoiqc8avud"]
+[gd_scene format=3 uid="uid://cbeuoiqc8avud"]
 
 [ext_resource type="Shader" uid="uid://bnst8briuw107" path="res://UI/hover.gdshader" id="1_5gyjd"]
 [ext_resource type="Script" uid="uid://n856k2fdj1hv" path="res://UI/post_card.gd" id="2_ojvqg"]
@@ -46,23 +46,23 @@ shader_parameter/burnColor = Color(0.929688, 0.2556, 0.0168061, 1)
 [sub_resource type="ViewportTexture" id="ViewportTexture_ywdab"]
 viewport_path = NodePath("SubViewport")
 
-[node name="PostCard" type="Sprite2D"]
+[node name="PostCard" type="Sprite2D" unique_id=1918107169]
 material = SubResource("ShaderMaterial_kjul2")
 texture = SubResource("ViewportTexture_ywdab")
 script = ExtResource("2_ojvqg")
 
-[node name="SubViewport" type="SubViewport" parent="."]
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1182765599]
 transparent_bg = true
 handle_input_locally = false
 canvas_cull_mask = 2147483647
 size = Vector2i(285, 141)
 render_target_update_mode = 4
 
-[node name="Sprite2D" type="Sprite2D" parent="SubViewport"]
+[node name="Sprite2D" type="Sprite2D" parent="SubViewport" unique_id=1948751313]
 texture = ExtResource("3_ojvqg")
 centered = false
 
-[node name="Header" type="RichTextLabel" parent="SubViewport/Sprite2D"]
+[node name="Header" type="RichTextLabel" parent="SubViewport/Sprite2D" unique_id=1727497958]
 offset_left = 26.0
 offset_top = 15.0
 offset_right = 226.0
@@ -79,7 +79,7 @@ text = "locked & loaded"
 fit_content = true
 scroll_active = false
 
-[node name="Description" type="RichTextLabel" parent="SubViewport/Sprite2D"]
+[node name="Description" type="RichTextLabel" parent="SubViewport/Sprite2D" unique_id=1903214145]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -103,7 +103,7 @@ text = "Turn [color=brown]POOPS[/color] into [color=crimson]SUMMONS[/color] that
 fit_content = true
 scroll_active = false
 
-[node name="Stats" type="RichTextLabel" parent="SubViewport/Sprite2D"]
+[node name="Stats" type="RichTextLabel" parent="SubViewport/Sprite2D" unique_id=1455414398]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -127,7 +127,7 @@ text = "hp+5 spd-15 rerolls+!"
 fit_content = true
 scroll_active = false
 
-[node name="AccessoryInfo" type="Control" parent="SubViewport/Sprite2D"]
+[node name="AccessoryInfo" type="Control" parent="SubViewport/Sprite2D" unique_id=1621522253]
 visible = false
 custom_minimum_size = Vector2(285, 136)
 layout_mode = 3
@@ -143,7 +143,7 @@ offset_bottom = 75.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="SubViewport/Sprite2D/AccessoryInfo"]
+[node name="MarginContainer" type="MarginContainer" parent="SubViewport/Sprite2D/AccessoryInfo" unique_id=1667122218]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -156,15 +156,15 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer" unique_id=176200597]
 layout_mode = 2
 theme = ExtResource("5_r0bo0")
 theme_override_constants/separation = 10
 
-[node name="TitleDescription" type="VBoxContainer" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer"]
+[node name="TitleDescription" type="VBoxContainer" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer" unique_id=987119341]
 layout_mode = 2
 
-[node name="Header" type="RichTextLabel" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/TitleDescription"]
+[node name="Header" type="RichTextLabel" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/TitleDescription" unique_id=1532609724]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.0313726, 0.176471, 0.286275, 1)
 theme_override_colors/font_outline_color = Color(0.741176, 0.831373, 0.819608, 1)
@@ -179,18 +179,18 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 
-[node name="Accessories" type="HBoxContainer" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer"]
+[node name="Accessories" type="HBoxContainer" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer" unique_id=1831924220]
 layout_mode = 2
 theme = ExtResource("5_r0bo0")
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Acc1" type="ColorRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories"]
+[node name="Acc1" type="ColorRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories" unique_id=972736426]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 color = Color(0.302, 0.302, 0.302, 0.823)
 
-[node name="TextureRect" type="TextureRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories/Acc1"]
+[node name="TextureRect" type="TextureRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories/Acc1" unique_id=2129863486]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -207,12 +207,12 @@ texture = ExtResource("6_4rr1v")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="Acc2" type="ColorRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories"]
+[node name="Acc2" type="ColorRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories" unique_id=1959976343]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 color = Color(0.301961, 0.301961, 0.301961, 0.823529)
 
-[node name="TextureRect" type="TextureRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories/Acc2"]
+[node name="TextureRect" type="TextureRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories/Acc2" unique_id=527548317]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -229,12 +229,12 @@ texture = ExtResource("6_4rr1v")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="Acc3" type="ColorRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories"]
+[node name="Acc3" type="ColorRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories" unique_id=1046580119]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 color = Color(0.301961, 0.301961, 0.301961, 0)
 
-[node name="TextureRect" type="TextureRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories/Acc3"]
+[node name="TextureRect" type="TextureRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories/Acc3" unique_id=875044327]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -251,12 +251,12 @@ texture = ExtResource("6_4rr1v")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="Acc4" type="ColorRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories"]
+[node name="Acc4" type="ColorRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories" unique_id=2109763933]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 color = Color(0.301961, 0.301961, 0.301961, 0)
 
-[node name="TextureRect" type="TextureRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories/Acc4"]
+[node name="TextureRect" type="TextureRect" parent="SubViewport/Sprite2D/AccessoryInfo/MarginContainer/VBoxContainer/Accessories/Acc4" unique_id=691681287]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -273,7 +273,7 @@ texture = ExtResource("7_ojvqg")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="Banish" type="RichTextLabel" parent="SubViewport/Sprite2D"]
+[node name="Banish" type="RichTextLabel" parent="SubViewport/Sprite2D" unique_id=238589390]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0

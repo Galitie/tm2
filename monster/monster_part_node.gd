@@ -8,7 +8,7 @@ var anim_offset: Node2D
 var sprite: Sprite2D
 
 
-func init(monster: Monster, part: MonsterPart, parent: Node2D, front_shader: Shader, back_shader: ShaderMaterial, connection: MonsterConnection = null) -> void:
+func init(_monster: Monster, part: MonsterPart, parent: Node2D, front_shader: Shader, back_shader: ShaderMaterial, connection: MonsterConnection = null) -> void:
 	part_ref = part
 	var prefix: String = MonsterPart.PART_TYPE.keys()[part_ref.type]
 	name = prefix

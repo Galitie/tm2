@@ -164,7 +164,7 @@ func Generate(monster: Monster, parent: Node2D, new_part: MonsterPart, _connecti
 		else:
 			part = GetRandomPart(connection.part_type)
 			
-		var part_node: Node2D = Generate(monster, new_part_node, part, connection, new_part)
+		var _part_node: Node2D = Generate(monster, new_part_node, part, connection, new_part)
 	
 	if parent_part != null && parent_part.type != MonsterPart.PART_TYPE.BODY:
 		if parent is MonsterPartNode:

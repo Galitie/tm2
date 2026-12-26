@@ -610,6 +610,7 @@ func _on_unicorn_timer_timeout() -> void:
 
 func get_poisoned():
 	if !poisoned:
+		play_generic_sound("res://sounds/poison.ogg")
 		poisoned = true
 	$PoisonTimer.start()
 	poison_particles.emitting = true

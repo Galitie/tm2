@@ -48,5 +48,5 @@ func Exit():
 	monster.global_rotation = 0
 
 
-func animation_finished(anim_name: String) -> void:
+func animation_finished(_anim_name: String) -> void:
 	pass

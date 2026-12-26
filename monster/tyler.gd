@@ -84,12 +84,13 @@ func set_state(new_state : States) -> void:
 			state_timer.wait_time = randf_range(2,5)
 			state_timer.start()
 		States.NAPPING:
+			play_audio("uid://b3qa6dj0at08k", 0, true, true)
 			anim_player.play("tyler_sleep")
 			velocity = Vector2.ZERO
 			state_timer.wait_time = nap_time
 			state_timer.start()
 		States.FOLLOWING:
-			play_audio(walk_audio, 15, true)
+			play_audio(walk_audio, 15, true, true)
 			anim_player.play("tyler_walk")
 			state_timer.wait_time = randf_range(2,5)
 			state_timer.start()
@@ -144,8 +145,12 @@ func _on_state_timer_timeout() -> void:
 		choose_new_state()
 
 
-func play_audio(audio_ref : String, db : float = 0.0, pitch : bool = false):
+func play_audio(audio_ref : String, db : float = 0.0, pitch : bool = false, loop = false):
 	audio.stream = load(audio_ref)
+	if loop:
+		audio.stream.loop = true
+	else:
+		audio.stream.loop = false
 	audio.volume_db = db
 	if pitch:
 		audio.pitch_scale = randf_range(0.8, 1.2)

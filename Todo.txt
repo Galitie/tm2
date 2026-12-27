@@ -1,3 +1,8 @@
+Show HP amount on upgrade screen
+At end of game show VP and place
+Rounds to the player, start with round 1
+
+
 Guiding lights:
 	What would Sabrina like? -> Accesories, outfits, cute stuff, creepy stuff
 	Is it fun?

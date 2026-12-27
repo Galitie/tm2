@@ -284,6 +284,7 @@ func set_upgrade_mode():
 				player.rerolls = override_rerolls
 			else:
 				player.rerolls = 3
+	round_label.text = " ROUND: " + str(current_round + 1) + " / " + str(total_rounds)
 	if current_round == total_rounds - 1:
 		round_label.add_theme_color_override("font_color", Color.RED)
 		round_label.text = " FINAL UPGRADE ROUND"

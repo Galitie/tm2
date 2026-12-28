@@ -1,6 +1,5 @@
 Show HP amount on upgrade screen
 At end of game show VP and place
-Rounds to the player, start with round 1
 
 
 Guiding lights:

@@ -8,6 +8,7 @@ signal reroll_pressed(upgrade_panel)
 @onready var upgrade_title = $VBoxContainer/Upgrades
 @onready var victory = $VBoxContainer/vbox/MarginContainer/HBoxContainer/hboxVictory/Victory
 @onready var place = $VBoxContainer/vbox/MarginContainer/HBoxContainer/hboxPlace/Place
+@onready var max_hp = $VBoxContainer/vbox/MarginContainer/HBoxContainer/hboxHp/HP
 
 var player : Player
 
@@ -47,6 +48,8 @@ func _ready():
 	await get_tree().physics_frame
 	if player.player_state == player.PlayerState.BOT:
 		reroll_button.visible = false
+	update_hp_display()
+	update_place_text(player)
 
 
 func press_card(button, acc_idx: int = 0, input = null) -> void:
@@ -76,6 +79,7 @@ func press_card(button, acc_idx: int = 0, input = null) -> void:
 	if button.showing_accessories:
 		button.hide_accessories(true)
 	button._on_button_pressed(acc_idx, input, button)
+	update_hp_display()
 
 
 
@@ -286,8 +290,10 @@ func setup_cards(reroll = false):
 
 
 func update_victory_points():
-	victory.text = "👑 " + str(player.victory_points)
+	victory.text = "VP👑" + str(player.victory_points)
 
+func update_hp_display():
+	max_hp.text = "HP❤️" + str(player.monster.max_hp)
 
 func setup_rerolls():
 	if player.player_state == Player.PlayerState.BOT:
@@ -335,11 +341,13 @@ func remove_from_card_pool(resource):
 
 
 func update_place_text(player):
-	if player.place == 1:
-		place.text = "🏆 " + "1st"
+	if player.place == 0:
+		place.text = "🏆" +"1st"
+	elif player.place == 1:
+		place.text = "🏆" + "1st"
 	elif player.place == 2:
-		place.text = "🏆 " + "2nd"
+		place.text = "🏆" + "2nd"
 	elif player.place == 3:
-		place.text = "🏆 " + "3rd"
+		place.text = "🏆" + "3rd"
 	elif player.place == 4:
-		place.text = "🏆 " + "4th"
+		place.text = "🏆" + "4th"

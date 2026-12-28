@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dgbiaduauaghx"]
+[gd_scene format=3 uid="uid://dgbiaduauaghx"]
 
 [ext_resource type="Theme" uid="uid://dh465xlsj7ugx" path="res://UI/Theme.tres" id="1_8erfr"]
 [ext_resource type="Shader" uid="uid://davklb2fj1p3n" path="res://UI/burn.gdshader" id="1_trd61"]
@@ -20,7 +20,7 @@ shader_parameter/burnMult = 0.135
 shader_parameter/noiseTexture = SubResource("NoiseTexture2D_w0fdq")
 shader_parameter/burnColor = Color(1, 0, 0, 1)
 
-[node name="Panel" type="PanelContainer"]
+[node name="Panel" type="PanelContainer" unique_id=2006434032]
 material = SubResource("ShaderMaterial_p0ugb")
 custom_minimum_size = Vector2(100, 120)
 offset_right = 121.0
@@ -30,11 +30,11 @@ size_flags_vertical = 3
 theme = ExtResource("1_8erfr")
 script = ExtResource("2_0simy")
 
-[node name="AccessoryInfo" type="Button" parent="."]
+[node name="AccessoryInfo" type="Button" parent="." unique_id=695101663]
 visible = false
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="AccessoryInfo"]
+[node name="MarginContainer" type="MarginContainer" parent="AccessoryInfo" unique_id=568189893]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -47,15 +47,15 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="AccessoryInfo/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="AccessoryInfo/MarginContainer" unique_id=1416214986]
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 theme_override_constants/separation = 10
 
-[node name="TitleDescription" type="VBoxContainer" parent="AccessoryInfo/MarginContainer/VBoxContainer"]
+[node name="TitleDescription" type="VBoxContainer" parent="AccessoryInfo/MarginContainer/VBoxContainer" unique_id=318720402]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="AccessoryInfo/MarginContainer/VBoxContainer/TitleDescription"]
+[node name="Title" type="Label" parent="AccessoryInfo/MarginContainer/VBoxContainer/TitleDescription" unique_id=1570467180]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme = ExtResource("1_8erfr")
@@ -63,17 +63,17 @@ theme_override_font_sizes/font_size = 18
 text = "CHOOSE AN ACCESSORY"
 autowrap_mode = 2
 
-[node name="Accessories" type="HBoxContainer" parent="AccessoryInfo/MarginContainer/VBoxContainer"]
+[node name="Accessories" type="HBoxContainer" parent="AccessoryInfo/MarginContainer/VBoxContainer" unique_id=61632984]
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="CardInfo" type="Button" parent="."]
+[node name="CardInfo" type="Button" parent="." unique_id=132231904]
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 
-[node name="MarginContainer" type="MarginContainer" parent="CardInfo"]
+[node name="MarginContainer" type="MarginContainer" parent="CardInfo" unique_id=952937070]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -86,15 +86,15 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CardInfo/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CardInfo/MarginContainer" unique_id=1329071783]
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 
-[node name="TitleDescription" type="VBoxContainer" parent="CardInfo/MarginContainer/VBoxContainer"]
+[node name="TitleDescription" type="VBoxContainer" parent="CardInfo/MarginContainer/VBoxContainer" unique_id=833370844]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Title" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/TitleDescription"]
+[node name="Title" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/TitleDescription" unique_id=406311262]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -103,7 +103,7 @@ theme_override_font_sizes/font_size = 22
 text = "UPGRADE TITLE"
 autowrap_mode = 2
 
-[node name="Description" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/TitleDescription"]
+[node name="Description" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/TitleDescription" unique_id=1904577126]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -112,84 +112,84 @@ theme_override_font_sizes/font_size = 14
 text = "Description"
 autowrap_mode = 3
 
-[node name="Items" type="VBoxContainer" parent="CardInfo/MarginContainer/VBoxContainer"]
+[node name="Items" type="VBoxContainer" parent="CardInfo/MarginContainer/VBoxContainer" unique_id=1617664977]
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 theme_override_constants/separation = 2
 
-[node name="Stat1" type="HBoxContainer" parent="CardInfo/MarginContainer/VBoxContainer/Items"]
+[node name="Stat1" type="HBoxContainer" parent="CardInfo/MarginContainer/VBoxContainer/Items" unique_id=1285910409]
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 
-[node name="PosNeg" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat1"]
+[node name="PosNeg" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat1" unique_id=2104367526]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 theme_override_constants/line_spacing = 2
 
-[node name="Amount" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat1"]
+[node name="Amount" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat1" unique_id=902924941]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 theme_override_constants/line_spacing = 2
 
-[node name="Stat" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat1"]
+[node name="Stat" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat1" unique_id=395903887]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 
-[node name="Stat2" type="HBoxContainer" parent="CardInfo/MarginContainer/VBoxContainer/Items"]
+[node name="Stat2" type="HBoxContainer" parent="CardInfo/MarginContainer/VBoxContainer/Items" unique_id=550731908]
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 
-[node name="PosNeg2" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat2"]
+[node name="PosNeg2" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat2" unique_id=615137454]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 
-[node name="Amount2" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat2"]
+[node name="Amount2" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat2" unique_id=439037585]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 
-[node name="Stat2" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat2"]
+[node name="Stat2" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat2" unique_id=269932829]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 
-[node name="Stat3" type="HBoxContainer" parent="CardInfo/MarginContainer/VBoxContainer/Items"]
+[node name="Stat3" type="HBoxContainer" parent="CardInfo/MarginContainer/VBoxContainer/Items" unique_id=1980224685]
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 
-[node name="PosNeg3" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat3"]
+[node name="PosNeg3" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat3" unique_id=904786987]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 
-[node name="Amount3" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat3"]
+[node name="Amount3" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat3" unique_id=194053615]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 
-[node name="Stat3" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat3"]
+[node name="Stat3" type="Label" parent="CardInfo/MarginContainer/VBoxContainer/Items/Stat3" unique_id=397240435]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme = ExtResource("1_8erfr")
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="CardInfo/MarginContainer"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="CardInfo/MarginContainer" unique_id=1100087086]
 layout_mode = 2
 alignment = 2
 
-[node name="Tags" type="Label" parent="CardInfo/MarginContainer/VBoxContainer2"]
+[node name="Tags" type="Label" parent="CardInfo/MarginContainer/VBoxContainer2" unique_id=1932048836]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 11

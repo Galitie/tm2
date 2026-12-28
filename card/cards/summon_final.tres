@@ -13,6 +13,7 @@ description = "H̜̪͕Ḙͧ H̃A͉̻̟̓͋T̤̼̣͐Hͮ̔ B̦̠͈͑Ḛ͔ͅE̺̭ͨ
 Type = "passive"
 state_id = "final_summon"
 unique = true
+alt = true
 locked = true
 parts_and_acc = Array[ExtResource("1_kbmvq")]([ExtResource("2_e31ay"), ExtResource("3_kbmvq")])
 attribute_1 = 1

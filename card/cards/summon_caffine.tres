@@ -6,10 +6,11 @@
 
 [resource]
 script = ExtResource("4_l2j5l")
-card_name = "CAFFINE"
+card_name = "CAFFEINE"
 description = "B̷̼̪́̄͊̂L̴̝̲̩̍̈́̆ͅẠ̶̡̲̘̇͆̕Ç̸̟̳̒K̸͍͝ ̸͓̺͐͒C̶̹̏̃O̷̬̎̒̔̏F̵̲͎͎̿̓̓̄F̴͍̟͆̽̚͝E̷͓͕̥̙̕E̶̗̭͈̞͊ ̴̲͌ͅN̶̝̬͂Ó̸͚̺̿̏͝ ̸̙́͛̆̔N̶̙̠̫̼̒͊A̶̲̅͘P̸̨̱̿̀̚P̴̧͖͛Y̴̨͚͇̙̐͒̈͋"
 Type = "passive"
 state_id = "caffine"
 unique = true
+alt = true
 locked = true
 parts_and_acc = Array[ExtResource("1_scydp")]([ExtResource("2_3wgmt")])

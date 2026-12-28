@@ -22,6 +22,8 @@ var type: CardType = CardType.COMMON
 @onready var common_backside = load("uid://dfcg1ysqsucr6")
 @onready var unique_texture = load("uid://noyaw0jmuiam")
 @onready var unique_backside = load("uid://nivlcmg3kc7o")
+@onready var unique_texture_alt = load("uid://dk5yogl8jda0p")
+@onready var unique_backside_alt = load("uid://b8bagkfsi1jmv")
 @onready var special_texture = load("uid://rd37trgsse7k")
 @onready var special_backside = load("uid://dj3p7vy3iup0y")
 
@@ -148,7 +150,10 @@ func choose_card_resource(card_resource):
 		change_text_style()
 	elif card_resource.unique:
 		type = CardType.UNIQUE
-		source_sprite.texture = unique_texture
+		if card_resource.alt:
+			source_sprite.texture = unique_texture_alt
+		else:
+			source_sprite.texture = unique_texture
 		change_text_style()
 	else:
 		type = CardType.COMMON
@@ -206,13 +211,16 @@ func show_accessories() -> void:
 	banish.visible = false
 	material.set_shader_parameter("y_rot", -90.0)
 	hide_text(true)
-	match type:
-		CardType.COMMON:
-			$SubViewport/Sprite2D.texture = common_backside
-		CardType.UNIQUE:
-			$SubViewport/Sprite2D.texture = unique_backside
-		CardType.SPECIAL:
-			$SubViewport/Sprite2D.texture = special_backside
+	var source_sprite: Sprite2D = $SubViewport/Sprite2D
+	if chosen_resource.is_special:
+		source_sprite.texture = special_backside
+	elif chosen_resource.unique:
+		if chosen_resource.alt:
+			source_sprite.texture = unique_backside_alt
+		else:
+			source_sprite.texture = unique_backside
+	else:
+		source_sprite.texture = common_backside
 	accessory_panel.visible = true
 	get_tree().create_tween().tween_method(func(value): material.set_shader_parameter("y_rot", value), -90.0, 0.0, 0.15)
 
@@ -231,13 +239,16 @@ func hide_accessories(instant: bool = false) -> void:
 	
 	showing_accessories = false
 	await get_tree().create_tween().tween_method(func(value): material.set_shader_parameter("y_rot", value), 0.0, 90.0, 0.15).finished
-	match type:
-		CardType.COMMON:
-			$SubViewport/Sprite2D.texture = common_texture
-		CardType.UNIQUE:
-			$SubViewport/Sprite2D.texture = unique_texture
-		CardType.SPECIAL:
-			$SubViewport/Sprite2D.texture = special_texture
+	var source_sprite: Sprite2D = $SubViewport/Sprite2D
+	if chosen_resource.is_special:
+		source_sprite.texture = special_texture
+	elif chosen_resource.unique:
+		if chosen_resource.alt:
+			source_sprite.texture = unique_texture_alt
+		else:
+			source_sprite.texture = unique_texture
+	else:
+		source_sprite.texture = common_texture
 	material.set_shader_parameter("y_rot", -90.0)
 	accessory_panel.visible = false
 	if upgrade_panel.player.banish_amount:

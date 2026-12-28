@@ -125,7 +125,6 @@ func _physics_process(_delta):
 
 
 func _on_hurtbox_area_entered(area):
-	current_state = state_machine.current_state.name.to_lower()
 	if $UnicornTimer.time_left > 0 or current_state.contains("thrown"):
 		return
 	var attacker: Node

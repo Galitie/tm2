@@ -20,6 +20,7 @@ func Enter():
 	monster.global_position.y = clampf(monster.global_position.y, -100.0, viewport_size.y + 100.0)
 	monster.toggle_effect_graphic(false)
 	monster.poisoned = false
+	monster.poison_timer.stop()
 	monster.poison_particles.emitting = false
 	if Globals.stage_selected == Globals.STAGE_OPTIONS.UNDERDARK:
 		monster.light.show()

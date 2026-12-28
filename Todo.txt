@@ -26,8 +26,7 @@ Features to make it playtest ready:
 	- Not sure why but when I remove constipated to poop summon and bomber, it crashes the game
 	- Tries to reference items that don't exist
 	- Think it might be a cyclical resource bug(?)
-	
-	Outline texture cut off 
+
 	
 	Bonuses:
 		Comments about the bunnies, lethal company style

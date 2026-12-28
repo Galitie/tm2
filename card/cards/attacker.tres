@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CardResourceScript" load_steps=5 format=3 uid="uid://bd56nejnv5k61"]
+[gd_resource type="Resource" script_class="CardResourceScript" format=3 uid="uid://bd56nejnv5k61"]
 
 [ext_resource type="Script" uid="uid://bba020kqbcn8s" path="res://monster/monster_part.gd" id="1_yvjgu"]
 [ext_resource type="Script" uid="uid://bfco2om6esxdu" path="res://card/card_info.gd" id="2_dfwab"]
@@ -11,19 +11,7 @@ card_name = "CHAMP"
 description = "Will ATTACK more often"
 Type = "basic_attack"
 state_id = "attacker"
-unique = false
-is_special = false
-locked = false
-remove_specific_states = Array[int]([])
 parts_and_acc = Array[ExtResource("1_yvjgu")]([ExtResource("2_eqmrl"), ExtResource("3_5nsf7")])
 attribute_1 = 2
 attribute_label_1 = "SPD"
-attribute_amount_1 = 10
-attribute_2 = 0
-attribute_label_2 = ""
-attribute_amount_2 = 0
-attribute_3 = 0
-attribute_label_3 = ""
-attribute_amount_3 = 0.0
-unlocked_cards = Array[ExtResource("2_dfwab")]([])
-remove_cards = Array[ExtResource("2_dfwab")]([])
+attribute_amount_1 = 5

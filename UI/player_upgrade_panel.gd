@@ -339,7 +339,7 @@ func remove_from_card_pool(resource):
 	if unlocked_resources.has(resource):
 		unlocked_resources.erase(resource)
 
-
+	
 func update_place_text(player):
 	if player.place == 0:
 		place.text = "🏆" +"1st"

@@ -24,6 +24,13 @@ func unpause_all_inputs():
 	for player_upgrade_panel in player_upgrade_panels:
 		player_upgrade_panel.input_paused = false
 
+func set_stats_for_end_of_game():
+	for player_upgrade_panel in player_upgrade_panels:
+		for card in player_upgrade_panel.upgrade_cards:
+			card.hide()
+		player_upgrade_panel.upgrade_title.hide()
+		player_upgrade_panel.reroll_button.hide()
+
 
 func set_upgrade_panels(players):
 	for player in players:

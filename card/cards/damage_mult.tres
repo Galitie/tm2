@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CardResourceScript" load_steps=5 format=3 uid="uid://d4m0ycr7geqti"]
+[gd_resource type="Resource" script_class="CardResourceScript" format=3 uid="uid://d4m0ycr7geqti"]
 
 [ext_resource type="Script" uid="uid://bba020kqbcn8s" path="res://monster/monster_part.gd" id="1_a1xy7"]
 [ext_resource type="Resource" uid="uid://bshsi2tkoro12" path="res://parts/helmet.tres" id="2_2m17a"]
@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("3_pkltb")
 card_name = "GLASS CANNON"
-description = "Deal 1.5x DMG with ATTACKS but take 1.75x DMG"
+description = "Deal 1.75x DMG with ATTACKS but take 1.25x DMG"
 Type = "immediate"
 state_id = "dbl_dmg"
 unique = true

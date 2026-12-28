@@ -1,4 +1,3 @@
-Show HP amount on upgrade screen
 At end of game show VP and place
 
 

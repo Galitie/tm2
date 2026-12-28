@@ -123,6 +123,11 @@ func set_state(new_state : States) -> void:
 			else:
 				choose_new_state()
 		States.FIRE_BREATHING:
+			var rand_direction = [0,1].pick_random()
+			if rand_direction:
+				$GarbageAttack.scale.x = -1
+			else:
+				$GarbageAttack.scale.x = 1
 			velocity = Vector2.ZERO
 			anim_player.play("tyler_garbage_attack")
 			await anim_player.animation_finished

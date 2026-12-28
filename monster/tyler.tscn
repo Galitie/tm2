@@ -135,9 +135,6 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1nwla"]
 size = Vector2(68, 71.405)
 
-[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_ugwyg"]
-points = PackedVector2Array(-15, 31, 176, 76, 165, -85, -17, -22)
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1o7kg"]
 radius = 27.0
 height = 66.0
@@ -435,7 +432,7 @@ tracks/23/keys = {
 tracks/24/type = "value"
 tracks/24/imported = false
 tracks/24/enabled = true
-tracks/24/path = NodePath("../GarbageAttack:emitting")
+tracks/24/path = NodePath("../GarbageAttack/GarbageAttackParticles:emitting")
 tracks/24/interp = 1
 tracks/24/loop_wrap = true
 tracks/24/keys = {
@@ -447,7 +444,7 @@ tracks/24/keys = {
 tracks/25/type = "value"
 tracks/25/imported = false
 tracks/25/enabled = true
-tracks/25/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/25/path = NodePath("../GarbageAttack/GarbageAttackCol/CollisionShape2D:disabled")
 tracks/25/interp = 1
 tracks/25/loop_wrap = true
 tracks/25/keys = {
@@ -623,7 +620,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("../GarbageAttack:emitting")
+tracks/6/path = NodePath("../GarbageAttack/GarbageAttackParticles:emitting")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -635,7 +632,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/7/path = NodePath("../GarbageAttack/GarbageAttackCol/CollisionShape2D:disabled")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -1383,6 +1380,9 @@ scale_max = 1.1999999
 color_ramp = SubResource("GradientTexture1D_soe7q")
 anim_offset_max = 1.0
 
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_ugwyg"]
+points = PackedVector2Array(-15, 31, 176, 76, 165, -85, -17, -22)
+
 [node name="tyler" type="CharacterBody2D" unique_id=458919185 groups=["Tyler"]]
 motion_mode = 1
 wall_min_slide_angle = 0.017453292
@@ -1485,13 +1485,6 @@ visible = false
 position = Vector2(9.536743e-07, -5.702501)
 shape = SubResource("RectangleShape2D_1nwla")
 
-[node name="Area2D" type="Area2D" parent="canvas" unique_id=631901913 groups=["TylerAttack"]]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="canvas/Area2D" unique_id=2128076977]
-position = Vector2(38, -16)
-shape = SubResource("ConvexPolygonShape2D_ugwyg")
-disabled = true
-
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1253550565]
 position = Vector2(0, -3)
 shape = SubResource("CapsuleShape2D_1o7kg")
@@ -1520,7 +1513,9 @@ position = Vector2(0, -20)
 sprite_frames = SubResource("SpriteFrames_0cgxx")
 animation = &"summon"
 
-[node name="GarbageAttack" type="GPUParticles2D" parent="." unique_id=1240504347]
+[node name="GarbageAttack" type="Node2D" parent="." unique_id=1075453858]
+
+[node name="GarbageAttackParticles" type="GPUParticles2D" parent="GarbageAttack" unique_id=1240504347]
 material = SubResource("CanvasItemMaterial_qcf7x")
 position = Vector2(38, -16)
 emitting = false
@@ -1529,5 +1524,12 @@ texture = ExtResource("33_77r2o")
 lifetime = 0.61
 preprocess = 0.2
 process_material = SubResource("ParticleProcessMaterial_ugwyg")
+
+[node name="GarbageAttackCol" type="Area2D" parent="GarbageAttack" unique_id=631901913 groups=["TylerAttack"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GarbageAttack/GarbageAttackCol" unique_id=2128076977]
+position = Vector2(38, -16)
+shape = SubResource("ConvexPolygonShape2D_ugwyg")
+disabled = true
 
 [connection signal="timeout" from="StateTimer" to="." method="_on_state_timer_timeout"]

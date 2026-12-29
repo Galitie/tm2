@@ -30,6 +30,8 @@ func set_stats_for_end_of_game():
 			card.hide()
 		player_upgrade_panel.upgrade_title.hide()
 		player_upgrade_panel.reroll_button.hide()
+		player_upgrade_panel.update_victory_points()
+		player_upgrade_panel.update_place_text(player_upgrade_panel.player)
 
 
 func set_upgrade_panels(players):

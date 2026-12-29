@@ -419,24 +419,12 @@ func _on_round_over_delay_timer_timeout():
 	players.sort_custom(func(a, b): return a.victory_points > b.victory_points)
 	var game_over = check_if_game_over()
 	if !game_over:
-		var current_place = 0
-		var prev_points = -1
-		var rerolls = 1
+		set_player_place()
 		for player in players:
-			player.monster.move_name_upgrade()
-			player.monster.target_point = player.upgrade_pos
-
-			if player.victory_points != prev_points:
-				current_place += 1
-				rerolls += 1
-				prev_points = player.victory_points
-
-			player.place = current_place
 			if player.place == 1:
 				player.monster.winner_particles.emitting = true
-			player.rerolls = rerolls + player.bonus_rerolls
-
-		for player in players:
+			player.monster.move_name_upgrade()
+			player.monster.target_point = player.upgrade_pos
 			if override_rerolls > 0 and debug_mode:
 				player.rerolls = override_rerolls
 			if player.randomize_upgrade_points:
@@ -694,8 +682,6 @@ func handle_game_over():
 	upgrade_menu.pause_all_inputs()
 	current_mode = Modes.GAME_END
 	clean_up_screen()
-	upgrade_menu.set_stats_for_end_of_game()
-	upgrade_menu.show()
 	players.sort_custom(func(a, b): return a.victory_points > b.victory_points)
 	#rankings.visible = true
 	#rankings.text = "Rankings:\n"
@@ -707,6 +693,9 @@ func handle_game_over():
 	var highest_score = players[0].victory_points
 	winners = players.filter(func(p): return p.victory_points == highest_score)
 	if winners.size() == 1:
+		set_player_place()
+		upgrade_menu.set_stats_for_end_of_game()
+		upgrade_menu.show()
 		$GameEndParticles.emitting = true
 		winners[0].monster.winner_particles.emitting = true
 		play_audio("uid://clrn10gshrneo", 0)
@@ -857,3 +846,15 @@ func add_player_node(player_number):
 	monster.player = player_node
 	if Globals.stage_selected == Globals.STAGE_OPTIONS.UNDERDARK:
 		monster.light.show()
+
+func set_player_place():
+	var current_place = 0
+	var prev_points = -1
+	var rerolls = 1
+	for player in players:
+		if player.victory_points != prev_points:
+			current_place += 1
+			rerolls += 1
+			prev_points = player.victory_points
+
+		player.place = current_place

@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://dh465xlsj7ugx" path="res://UI/Theme.tres" id="1_jfm1e"]
 [ext_resource type="Script" uid="uid://c4tyo4by5uhge" path="res://UI/pause_menu.gd" id="1_ltd3m"]
 [ext_resource type="AudioStream" uid="uid://cna6kybw6lt4g" path="res://sounds/menu_move.ogg" id="3_03fe5"]
+[ext_resource type="AudioStream" uid="uid://buxb85bxisesv" path="res://sounds/error.ogg" id="4_0b5ob"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ge7io"]
 corner_radius_top_left = 20
@@ -10,7 +11,7 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[node name="PauseMenu" type="Control" unique_id=1749732691 node_paths=PackedStringArray("audio_player")]
+[node name="PauseMenu" type="Control" unique_id=1749732691 node_paths=PackedStringArray("audio_player", "error_audio_player")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,6 +21,7 @@ grow_vertical = 2
 theme = ExtResource("1_jfm1e")
 script = ExtResource("1_ltd3m")
 audio_player = NodePath("AudioPlayer")
+error_audio_player = NodePath("ErrorAudio")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1494996627]
 layout_mode = 1
@@ -96,6 +98,15 @@ layout_mode = 2
 size_flags_vertical = 0
 alignment = 2
 
+[node name="KillSwitch" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/Vbox/VBoxContainer" unique_id=867365646]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../../VBoxContainer2/VolumeSlider")
+focus_neighbor_bottom = NodePath("../Quit")
+text = "Kill Bunnies"
+
 [node name="Restart" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/Vbox/VBoxContainer" unique_id=1968773929]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
@@ -116,5 +127,9 @@ text = "Quit Game"
 
 [node name="AudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1898884446]
 stream = ExtResource("3_03fe5")
+
+[node name="ErrorAudio" type="AudioStreamPlayer2D" parent="." unique_id=228488073]
+stream = ExtResource("4_0b5ob")
+volume_db = 10.0
 
 [connection signal="value_changed" from="CenterContainer/PanelContainer/MarginContainer/Vbox/VBoxContainer2/VolumeSlider" to="." method="_on_volume_slider_value_changed"]

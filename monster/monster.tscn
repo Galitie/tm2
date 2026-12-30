@@ -378,7 +378,7 @@ process_material = SubResource("ParticleProcessMaterial_xeefn")
 
 [node name="root" type="CanvasGroup" parent="." unique_id=1110783213]
 material = SubResource("ShaderMaterial_lqt3o")
-fit_margin = 20.0
+fit_margin = 15.0
 
 [node name="Light" type="PointLight2D" parent="root" unique_id=177883640]
 visible = false
@@ -682,6 +682,7 @@ autostart = true
 [node name="PoisonTimer" type="Timer" parent="." unique_id=1552794599]
 wait_time = 10.0
 
+[connection signal="area_entered" from="root/hitbox" to="StateMachine/BeingThrown" method="_on_hitbox_area_entered"]
 [connection signal="area_entered" from="root/proximity_chase" to="StateMachine/Wander" method="_on_proximity_chase_area_entered"]
 [connection signal="area_entered" from="root/proximity_chase" to="StateMachine/Chase" method="_on_proximity_chase_area_entered"]
 [connection signal="area_exited" from="root/proximity_chase" to="StateMachine/Chase" method="_on_proximity_chase_area_exited"]

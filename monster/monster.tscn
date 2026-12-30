@@ -378,6 +378,7 @@ process_material = SubResource("ParticleProcessMaterial_xeefn")
 
 [node name="root" type="CanvasGroup" parent="." unique_id=1110783213]
 material = SubResource("ShaderMaterial_lqt3o")
+fit_margin = 20.0
 
 [node name="Light" type="PointLight2D" parent="root" unique_id=177883640]
 visible = false

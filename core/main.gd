@@ -868,3 +868,4 @@ func set_player_place():
 			prev_points = player.victory_points
 
 		player.place = current_place
+		player.rerolls = rerolls + player.bonus_rerolls

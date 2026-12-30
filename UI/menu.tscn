@@ -11,6 +11,20 @@
 [ext_resource type="AudioStream" uid="uid://o81tlwdlwbgw" path="res://sounds/stamp.ogg" id="8_re817"]
 [ext_resource type="AudioStream" uid="uid://c1a7m2b7wun56" path="res://sounds/woosh.ogg" id="9_cvc1e"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_ugwyg"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("3_re817")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_kfjwn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_dte3n"]
 animations = [{
 "frames": [{
@@ -752,10 +766,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="Untested" type="Sprite2D" parent="MarginContainer/RoundMenu" unique_id=1760192337]
+[node name="Untested" type="AnimatedSprite2D" parent="MarginContainer/RoundMenu" unique_id=1850759276]
 position = Vector2(378, 499)
 rotation = -0.37599832
-texture = ExtResource("3_re817")
+sprite_frames = SubResource("SpriteFrames_ugwyg")
+autoplay = "default"
 
 [node name="StageMenu" type="CenterContainer" parent="MarginContainer" unique_id=569438266]
 visible = false

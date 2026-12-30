@@ -179,9 +179,19 @@ func set_up_game():
 		
 	for monster in monsters:
 		MonsterGeneration.Generate(monster, monster.get_node("root"), MonsterGeneration.parts[MonsterPart.MONSTER_TYPE.BUNNY][MonsterPart.PART_TYPE.BODY])
-		#MonsterGeneration.SetColors(monster)
 		monster.SetCollisionRefs()
 		monster.state_machine.initialize()
+		if monster.player.player_state == Player.PlayerState.BOT:
+			var pick_random = [0,1,2,3].pick_random()
+			match pick_random:
+				0:
+					MonsterGeneration.SetSkin(monster, "loki")
+				1:
+					MonsterGeneration.SetSkin(monster, "robot")
+				2:
+					MonsterGeneration.SetSkin(monster, "doll")
+				3:
+					MonsterGeneration.SetSkin(monster, "default")
 	
 	var upgrade_cards = upgrade_menu.get_tree().get_nodes_in_group("UpgradeCard")
 	var player_upgrade_panels = upgrade_menu.get_tree().get_nodes_in_group("PlayerUpgradePanel")

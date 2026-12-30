@@ -117,9 +117,11 @@ func _physics_process(_delta):
 	var s: Vector2 = root.scale
 	if velocity.length() > 0 and velocity.x > 0:
 		s.x = abs(s.x)
+		rainbow_particles.scale.x = abs(s.x)
 		facing = "right"
 	if velocity.length() > 0 and velocity.x < 0:
 		s.x = -abs(s.x) 
+		rainbow_particles.scale.x = -abs(s.x)
 		facing = "left"
 	root.scale = s
 

@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://sdvxhlxs2o0s" path="res://monster/monster.gd" id="1_ni8ke"]
 [ext_resource type="Shader" uid="uid://7bo6dltlcqry" path="res://monster/outline.gdshader" id="2_5105l"]
 [ext_resource type="Texture2D" uid="uid://cg3oo6qo0whi0" path="res://parts/bee_hat.png" id="2_fhc63"]
-[ext_resource type="Texture2D" uid="uid://cmmlllxluu8y7" path="res://effects/rainbow.png" id="3_6bokv"]
 [ext_resource type="Texture2D" uid="uid://c73ac2auwuwbw" path="res://effects/thorn_aura.png" id="3_hqfdu"]
 [ext_resource type="Texture2D" uid="uid://d2lgutubkr8my" path="res://effects/block_broken.png" id="5_6bokv"]
+[ext_resource type="Texture2D" uid="uid://dfjjc2twq2e0v" path="res://effects/rainbow_alt.png" id="5_7e1w5"]
 [ext_resource type="Texture2D" uid="uid://vee67dvqckak" path="res://effects/farts.png" id="6_af4m0"]
 [ext_resource type="Texture2D" uid="uid://dwju22mna82p" path="res://effects/block_broken2.png" id="6_xeefn"]
 [ext_resource type="Script" uid="uid://dqxdicc1n2yxv" path="res://states/zombie.gd" id="7_3x5v3"]
@@ -42,10 +42,12 @@
 [ext_resource type="AudioStream" uid="uid://cten5ge2t2ay0" path="res://sounds/Iwanttobewithyou.ogg" id="38_s4r8n"]
 
 [sub_resource type="Curve" id="Curve_j2wpd"]
-_data = [Vector2(0.005797103, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+resource_local_to_scene = true
+_data = [Vector2(0, 0.52606636), 0.0, 0.0, 0, 0, Vector2(0.8835821, 0.018957376), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_ydc0v"]
+resource_local_to_scene = true
 curve = SubResource("Curve_j2wpd")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u5la2"]
@@ -82,6 +84,14 @@ initial_velocity_max = 255.87
 gravity = Vector3(0, 300, 0)
 alpha_curve = SubResource("CurveTexture_ydc0v")
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xeefn"]
+particle_flag_disable_z = true
+direction = Vector3(-1, 0, 0)
+spread = 0.0
+initial_velocity_min = 255.87
+initial_velocity_max = 255.87
+alpha_curve = SubResource("CurveTexture_ydc0v")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lqt3o"]
 resource_local_to_scene = true
 shader = ExtResource("2_5105l")
@@ -108,14 +118,6 @@ radius = 15.52
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_14274"]
 size = Vector2(35, 82)
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xeefn"]
-particle_flag_disable_z = true
-direction = Vector3(-1, 0, 0)
-spread = 0.0
-initial_velocity_min = 255.87
-initial_velocity_max = 255.87
-alpha_curve = SubResource("CurveTexture_ydc0v")
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5105l"]
 radius = 51.0
@@ -365,6 +367,15 @@ explosiveness = 0.06
 randomness = 0.08
 process_material = SubResource("ParticleProcessMaterial_ylcih")
 
+[node name="RainbowEffect" type="GPUParticles2D" parent="." unique_id=1701438554]
+unique_name_in_owner = true
+position = Vector2(-22, 0)
+emitting = false
+amount = 30
+texture = ExtResource("5_7e1w5")
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_xeefn")
+
 [node name="root" type="CanvasGroup" parent="." unique_id=1110783213]
 material = SubResource("ShaderMaterial_lqt3o")
 
@@ -404,15 +415,6 @@ collision_layer = 32768
 [node name="CollisionShape2D" type="CollisionShape2D" parent="root/proximity_chase" unique_id=896961046]
 position = Vector2(111.5, -8)
 shape = SubResource("RectangleShape2D_14274")
-
-[node name="RainbowEffect" type="GPUParticles2D" parent="root" unique_id=1701438554]
-unique_name_in_owner = true
-position = Vector2(-22, 0)
-emitting = false
-amount = 20
-texture = ExtResource("3_6bokv")
-lifetime = 0.5
-process_material = SubResource("ParticleProcessMaterial_xeefn")
 
 [node name="body_collision" type="CollisionShape2D" parent="." unique_id=140155342]
 rotation = 1.5708

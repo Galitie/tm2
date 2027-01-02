@@ -54,7 +54,7 @@ func SetSkin(monster: Monster, skin_option : String):
 		current_skin = "default"
 		for part: MonsterPartNode in get_tree().get_nodes_in_group(GetMonsterPartsGroupName(monster)):
 			if part.sprite.texture != null:
-				part.sprite.texture = load("parts/" + part.sprite.texture.resource_path.get_file().get_basename().trim_suffix("_4") + ".png")
+				part.sprite.texture = load("parts/" + part.sprite.texture.resource_path.get_file().get_basename().trim_suffix("_5") + ".png")
 				if part.part_ref.type == MonsterPart.PART_TYPE.EAR:
 					part.sprite.offset.y = -27.42
 				if part.part_ref.type == MonsterPart.PART_TYPE.EAR and part.connection_ref.is_back:
@@ -82,6 +82,15 @@ func SetSkin(monster: Monster, skin_option : String):
 		for part: MonsterPartNode in get_tree().get_nodes_in_group(GetMonsterPartsGroupName(monster)):
 			if part.sprite.texture != null:
 				part.sprite.texture = load("parts/" + part.sprite.texture.resource_path.get_file().get_basename().trim_suffix("_3") + "_4.png")
+				if part.part_ref.type == MonsterPart.PART_TYPE.EAR:
+					part.sprite.offset.y = -27.42
+				if part.part_ref.type == MonsterPart.PART_TYPE.EAR and part.connection_ref.is_back:
+					part.sprite.visible = true
+	elif skin_option == "bones" and current_skin != "bones":
+		current_skin = "bones"
+		for part: MonsterPartNode in get_tree().get_nodes_in_group(GetMonsterPartsGroupName(monster)):
+			if part.sprite.texture != null:
+				part.sprite.texture = load("parts/" + part.sprite.texture.resource_path.get_file().get_basename().trim_suffix("_4") + "_5.png")
 				if part.part_ref.type == MonsterPart.PART_TYPE.EAR:
 					part.sprite.offset.y = -27.42
 				if part.part_ref.type == MonsterPart.PART_TYPE.EAR and part.connection_ref.is_back:

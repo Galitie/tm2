@@ -15,6 +15,7 @@ var button
 func _ready():
 	bus_index = AudioServer.get_bus_index(bus_name)
 
+
 func _physics_process(_delta: float) -> void:
 	if !input_paused:
 		set_up_pause_menu()
@@ -24,6 +25,7 @@ func _physics_process(_delta: float) -> void:
 			if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_B):
 				audio_player.play()
 				unpause_game()
+				return
 			if Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_DPAD_DOWN) || Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_DPAD_UP):
 				current_position_in_menu += dpad_vertical_input
 				if current_position_in_menu <= -1:
@@ -43,6 +45,7 @@ func _physics_process(_delta: float) -> void:
 				elif button == %Continue:
 					audio_player.play()
 					unpause_game()
+					return
 				elif button == %KillSwitch:
 					if Globals.game.previous_mode == Globals.game.Modes.FIGHT:
 						for mon in Globals.game.players:

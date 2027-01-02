@@ -69,6 +69,7 @@ func _physics_process(_delta: float) -> void:
 				var leaderboard = get_tree().get_first_node_in_group("Leaderboard")
 				leaderboard.toggle_leaderboard()
 
+
 func debug_stuff():
 	if Input.is_action_just_pressed("ui_accept") and current_mode == Modes.FIGHT:
 		var targetable_monsters: Array[CharacterBody2D] = []
@@ -182,7 +183,7 @@ func set_up_game():
 		monster.SetCollisionRefs()
 		monster.state_machine.initialize()
 		if monster.player.player_state == Player.PlayerState.BOT:
-			var pick_random = [0,1,2,3].pick_random()
+			var pick_random = [0,1,2,3,4].pick_random()
 			match pick_random:
 				0:
 					MonsterGeneration.SetSkin(monster, "loki")
@@ -192,6 +193,8 @@ func set_up_game():
 					MonsterGeneration.SetSkin(monster, "doll")
 				3:
 					MonsterGeneration.SetSkin(monster, "default")
+				4:
+					MonsterGeneration.SetSkin(monster, "bones")
 	
 	var upgrade_cards = upgrade_menu.get_tree().get_nodes_in_group("UpgradeCard")
 	var player_upgrade_panels = upgrade_menu.get_tree().get_nodes_in_group("PlayerUpgradePanel")
@@ -858,6 +861,7 @@ func add_player_node(player_number):
 	monster.player = player_node
 	if Globals.stage_selected == Globals.STAGE_OPTIONS.UNDERDARK:
 		monster.light.show()
+
 
 func set_player_place():
 	var current_place = 0

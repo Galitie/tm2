@@ -151,5 +151,9 @@ func _on_button_pressed(button_index):
 				MonsterGeneration.SetSkin(player.monster, "robot")
 			elif MonsterGeneration.current_skin == "robot":
 				MonsterGeneration.SetSkin(player.monster, "bones")
+			elif MonsterGeneration.current_skin == "bones":
+				MonsterGeneration.SetSkin(player.monster, "chin")
+			elif MonsterGeneration.current_skin == "chin":
+				MonsterGeneration.SetSkin(player.monster, "frog")
 			else:
 				MonsterGeneration.SetSkin(player.monster, "default")

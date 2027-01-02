@@ -183,7 +183,7 @@ func set_up_game():
 		monster.SetCollisionRefs()
 		monster.state_machine.initialize()
 		if monster.player.player_state == Player.PlayerState.BOT:
-			var pick_random = [0,1,2,3,4].pick_random()
+			var pick_random = [0,1,2,3,4,5,6].pick_random()
 			match pick_random:
 				0:
 					MonsterGeneration.SetSkin(monster, "loki")
@@ -195,6 +195,10 @@ func set_up_game():
 					MonsterGeneration.SetSkin(monster, "default")
 				4:
 					MonsterGeneration.SetSkin(monster, "bones")
+				5:
+					MonsterGeneration.SetSkin(monster, "chin")
+				6:
+					MonsterGeneration.SetSkin(monster, "frog")
 	
 	var upgrade_cards = upgrade_menu.get_tree().get_nodes_in_group("UpgradeCard")
 	var player_upgrade_panels = upgrade_menu.get_tree().get_nodes_in_group("PlayerUpgradePanel")

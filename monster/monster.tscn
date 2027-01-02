@@ -423,7 +423,6 @@ shape = SubResource("CapsuleShape2D_5105l")
 
 [node name="aura" type="Sprite2D" parent="." unique_id=1796963334]
 visible = false
-z_index = 1
 z_as_relative = false
 texture = ExtResource("3_hqfdu")
 

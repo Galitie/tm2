@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://upayf74ibwcl"]
+[gd_scene format=3 uid="uid://upayf74ibwcl"]
 
 [ext_resource type="Script" uid="uid://b1lq7tm3h5jro" path="res://projectiles/slime_trail.gd" id="1_ppcr1"]
 [ext_resource type="Texture2D" uid="uid://cr5d5n3e20kav" path="res://projectiles/slime_trail.png" id="3_ppcr1"]
@@ -9,7 +9,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_ppcr1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -17,27 +17,27 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ppcr1"]
 size = Vector2(38, 38)
 
-[node name="Slime" type="Node2D"]
+[node name="Slime" type="Node2D" unique_id=1132049309]
 script = ExtResource("1_ppcr1")
 
-[node name="CanvasGroup" type="CanvasGroup" parent="."]
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=996355323]
 position = Vector2(0, 14)
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="CanvasGroup"]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="CanvasGroup" unique_id=470517771]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_xsvd0")
 offset = Vector2(0, -19)
 
-[node name="Lifetime" type="Timer" parent="."]
+[node name="Lifetime" type="Timer" parent="." unique_id=991040081]
 wait_time = 3.0
 one_shot = true
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-volume_db = -6.0
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1009024484]
+volume_db = -15.0
 
-[node name="Area" type="Area2D" parent="." groups=["Slime"]]
+[node name="Area" type="Area2D" parent="." unique_id=1961302947 groups=["Slime"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=1398694376]
 position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_ppcr1")
 

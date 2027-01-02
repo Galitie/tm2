@@ -756,7 +756,7 @@ func clear_knocked_out_monsters():
 
 
 func spawn_poop(monster):
-	monster.play_generic_sound("uid://c2wiqjug8rgf4", -9.0)
+	monster.play_generic_sound("uid://c2wiqjug8rgf4", -15.0)
 	var poop = preload("uid://b03qji6okxywb").instantiate()
 	poop.add_to_group("DepthEntity")
 	poop.monster = monster

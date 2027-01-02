@@ -63,6 +63,9 @@ func SetSkin(monster: Monster, skin_option : String):
 				if part.part_ref.type == MonsterPart.PART_TYPE.EYE:
 					part.sprite.offset.x = 0
 					part.sprite.offset.y = 0
+				if part.part_ref.type == MonsterPart.PART_TYPE.FORELEG:
+					part.sprite.offset.x = -10
+					part.sprite.offset.y = 30
 				if part.part_ref.type == MonsterPart.PART_TYPE.EAR and part.connection_ref.is_back:
 					part.sprite.visible = true
 	elif skin_option == "loki" and current_skin != "loki":
@@ -78,6 +81,9 @@ func SetSkin(monster: Monster, skin_option : String):
 				if part.part_ref.type == MonsterPart.PART_TYPE.EYE:
 					part.sprite.offset.x = 0
 					part.sprite.offset.y = 0
+				if part.part_ref.type == MonsterPart.PART_TYPE.FORELEG:
+					part.sprite.offset.x = -10
+					part.sprite.offset.y = 30
 				if part.part_ref.type == MonsterPart.PART_TYPE.EAR and part.connection_ref.is_back:
 					part.sprite.visible = false
 	elif skin_option == "doll" and current_skin != "doll":
@@ -93,6 +99,9 @@ func SetSkin(monster: Monster, skin_option : String):
 				if part.part_ref.type == MonsterPart.PART_TYPE.EYE:
 					part.sprite.offset.x = 0
 					part.sprite.offset.y = 0
+				if part.part_ref.type == MonsterPart.PART_TYPE.FORELEG:
+					part.sprite.offset.x = -10
+					part.sprite.offset.y = 30
 				if part.part_ref.type == MonsterPart.PART_TYPE.EAR and part.connection_ref.is_back:
 					part.sprite.visible = true
 	elif skin_option == "robot" and current_skin != "robot":
@@ -108,6 +117,9 @@ func SetSkin(monster: Monster, skin_option : String):
 				if part.part_ref.type == MonsterPart.PART_TYPE.EYE:
 					part.sprite.offset.x = 0
 					part.sprite.offset.y = 0
+				if part.part_ref.type == MonsterPart.PART_TYPE.FORELEG:
+					part.sprite.offset.x = -10
+					part.sprite.offset.y = 30
 				if part.part_ref.type == MonsterPart.PART_TYPE.EAR and part.connection_ref.is_back:
 					part.sprite.visible = true
 	elif skin_option == "bones" and current_skin != "bones":
@@ -123,6 +135,9 @@ func SetSkin(monster: Monster, skin_option : String):
 				if part.part_ref.type == MonsterPart.PART_TYPE.EYE:
 					part.sprite.offset.x = 0
 					part.sprite.offset.y = 0
+				if part.part_ref.type == MonsterPart.PART_TYPE.FORELEG:
+					part.sprite.offset.x = -10
+					part.sprite.offset.y = 30
 				if part.part_ref.type == MonsterPart.PART_TYPE.EAR and part.connection_ref.is_back:
 					part.sprite.visible = true
 	elif skin_option == "chin" and current_skin != "chin":
@@ -138,6 +153,9 @@ func SetSkin(monster: Monster, skin_option : String):
 				if part.part_ref.type == MonsterPart.PART_TYPE.EYE:
 					part.sprite.offset.x = 0
 					part.sprite.offset.y = 0
+				if part.part_ref.type == MonsterPart.PART_TYPE.FORELEG:
+					part.sprite.offset.x = -10
+					part.sprite.offset.y = 30
 				if part.part_ref.type == MonsterPart.PART_TYPE.EAR and part.connection_ref.is_back:
 					part.sprite.visible = true
 	elif skin_option == "frog" and current_skin != "frog":

@@ -16,6 +16,7 @@ func Enter():
 	monster.hp_bar.visible = false
 	monster.hp_bar_behind.visible = false
 	monster.name_label.hide()
+	monster.name_label_behind.hide()
 	monster.aura.visible = false
 	monster.poisoned = false
 	monster.poison_timer.stop()

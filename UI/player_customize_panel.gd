@@ -79,6 +79,7 @@ func _physics_process(_delta):
 					var previous_element = mon_names.size() - 2
 					var previous_name = mon_names[previous_element]
 					player.monster.name_label.text = previous_name
+					player.monster.name_label_behind.text = previous_name
 					player.monster.upgrade_label.text = previous_name
 					player.monster.mon_name = previous_name
 					mon_names.pop_back()

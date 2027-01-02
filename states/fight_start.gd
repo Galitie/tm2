@@ -14,6 +14,7 @@ func Enter() -> void:
 	monster.hp_bar_behind.visible = true
 	monster.z_index = 1
 	monster.name_label.show()
+	monster.name_label_behind.show()
 
 	if monster.target_point != null:
 		moving_in = true

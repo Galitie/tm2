@@ -514,6 +514,7 @@ script = ExtResource("29_ydc0v")
 script = ExtResource("36_y2y6q")
 
 [node name="HPBarCanvas" type="CanvasGroup" parent="." unique_id=1266604828]
+z_index = 1
 z_as_relative = false
 
 [node name="HPBar" type="TextureProgressBar" parent="HPBarCanvas" unique_id=565407844]
@@ -567,7 +568,7 @@ theme_override_font_sizes/font_size = 12
 text = "0"
 
 [node name="HPBarCanvasBehind" type="CanvasGroup" parent="." unique_id=1630352647]
-modulate = Color(1, 1, 1, 0.52156866)
+self_modulate = Color(1, 1, 1, 0.62352943)
 z_index = 4096
 z_as_relative = false
 
@@ -622,8 +623,30 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 text = "0"
 
-[node name="Name" type="Label" parent="." unique_id=135624218]
+[node name="NameCanvas" type="CanvasGroup" parent="." unique_id=164501375]
+
+[node name="Name" type="Label" parent="NameCanvas" unique_id=135624218]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -52.5
+offset_top = 72.0
+offset_right = 52.5
+offset_bottom = 122.0
+grow_horizontal = 2
+theme = ExtResource("25_s0vvg")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 18
+text = "NAME"
+horizontal_alignment = 1
+
+[node name="NameBehindCanvas" type="CanvasGroup" parent="." unique_id=1902405984]
+self_modulate = Color(1, 1, 1, 0.32156864)
+z_index = 4096
 z_as_relative = false
+
+[node name="NameBehind" type="Label" parent="NameBehindCanvas" unique_id=1168000948]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5

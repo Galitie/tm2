@@ -18,7 +18,8 @@ enum attack_type {NONE, MONSTER, BOMB, PROJECTILE, THORN, SLIME, POISON, TYLER}
 var current_state : String
 
 var mon_name : String
-@onready var name_label = $Name
+@onready var name_label = $NameCanvas/Name
+@onready var name_label_behind = $NameBehindCanvas/NameBehind
 @onready var upgrade_label = $NameUpgrade
 @onready var light = $root/Light
 
@@ -524,12 +525,14 @@ func update_hp_color():
 
 func move_name_upgrade():
 	$NameUpgrade.visible = true
-	$Name.visible = false
+	name_label.visible = false
+	name_label_behind.visible = false
 
 
 func move_name_fight():
 	$NameUpgrade.visible = false
-	$Name.visible = true
+	name_label.visible = true
+	name_label_behind.visible = true
 
 
 func toggle_collisions(is_enabled: bool):
@@ -561,6 +564,7 @@ func generate_random_name():
 		name_parts.append(end_name_suffixes[randi() % end_name_suffixes.size()])
 	var whole_name: String =  " ".join(name_parts)
 	name_label.text = whole_name
+	name_label_behind.text = whole_name
 	upgrade_label.text = whole_name
 	mon_name = whole_name
 	return whole_name

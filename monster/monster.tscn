@@ -513,24 +513,27 @@ script = ExtResource("29_ydc0v")
 [node name="BeingThrown" type="Node" parent="StateMachine" unique_id=226345797]
 script = ExtResource("36_y2y6q")
 
-[node name="HPBar" type="TextureProgressBar" parent="." unique_id=565407844]
+[node name="HPBarCanvas" type="CanvasGroup" parent="." unique_id=1266604828]
+z_as_relative = false
+
+[node name="HPBar" type="TextureProgressBar" parent="HPBarCanvas" unique_id=565407844]
 unique_name_in_owner = true
-z_index = 4096
 z_as_relative = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -46.0
+offset_left = -37.0
 offset_top = 48.0
-offset_right = 46.0
+offset_right = 55.0
 offset_bottom = 75.0
 grow_horizontal = 2
+scale = Vector2(0.8, 0.8)
 rounded = true
 texture_under = ExtResource("19_rorsi")
 texture_over = ExtResource("20_u8wmr")
 texture_progress = ExtResource("20_7qa85")
 
-[node name="MarginContainer" type="MarginContainer" parent="HPBar" unique_id=1841550525]
+[node name="MarginContainer" type="MarginContainer" parent="HPBarCanvas/HPBar" unique_id=1841550525]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -539,24 +542,80 @@ offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HPBar/MarginContainer" unique_id=2021121997]
+[node name="HBoxContainer" type="HBoxContainer" parent="HPBarCanvas/HPBar/MarginContainer" unique_id=2021121997]
 layout_mode = 2
 alignment = 1
 
-[node name="current_hp" type="Label" parent="HPBar/MarginContainer/HBoxContainer" unique_id=473609747]
+[node name="current_hp" type="Label" parent="HPBarCanvas/HPBar/MarginContainer/HBoxContainer" unique_id=473609747]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 text = "0"
 
-[node name="slash" type="Label" parent="HPBar/MarginContainer/HBoxContainer" unique_id=1716362065]
+[node name="slash" type="Label" parent="HPBarCanvas/HPBar/MarginContainer/HBoxContainer" unique_id=1716362065]
 layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 text = "/"
 
-[node name="max_hp" type="Label" parent="HPBar/MarginContainer/HBoxContainer" unique_id=638766433]
+[node name="max_hp" type="Label" parent="HPBarCanvas/HPBar/MarginContainer/HBoxContainer" unique_id=638766433]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "0"
+
+[node name="HPBarCanvasBehind" type="CanvasGroup" parent="." unique_id=1630352647]
+modulate = Color(1, 1, 1, 0.52156866)
+z_index = 4096
+z_as_relative = false
+
+[node name="HPBarBehind" type="TextureProgressBar" parent="HPBarCanvasBehind" unique_id=663935225]
+unique_name_in_owner = true
+z_index = 4096
+z_as_relative = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -37.0
+offset_top = 48.0
+offset_right = 55.0
+offset_bottom = 75.0
+grow_horizontal = 2
+scale = Vector2(0.8, 0.8)
+rounded = true
+texture_under = ExtResource("19_rorsi")
+texture_over = ExtResource("20_u8wmr")
+texture_progress = ExtResource("20_7qa85")
+
+[node name="MarginContainer" type="MarginContainer" parent="HPBarCanvasBehind/HPBarBehind" unique_id=402305603]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HPBarCanvasBehind/HPBarBehind/MarginContainer" unique_id=161645831]
+layout_mode = 2
+alignment = 1
+
+[node name="current_hp_behind" type="Label" parent="HPBarCanvasBehind/HPBarBehind/MarginContainer/HBoxContainer" unique_id=732886466]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "0"
+
+[node name="slash" type="Label" parent="HPBarCanvasBehind/HPBarBehind/MarginContainer/HBoxContainer" unique_id=1017710041]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "/"
+
+[node name="max_hp_behind" type="Label" parent="HPBarCanvasBehind/HPBarBehind/MarginContainer/HBoxContainer" unique_id=1580458322]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)

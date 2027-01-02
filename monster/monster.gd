@@ -27,8 +27,11 @@ var player : Player
 @onready var root = $root
 @onready var state_machine = $StateMachine
 @onready var hp_bar = %HPBar
+@onready var hp_bar_behind = %HPBarBehind
 @onready var current_hp_label = %current_hp
+@onready var current_hp_label_behind = %current_hp_behind
 @onready var max_hp_label = %max_hp
+@onready var max_hp_label_behind = %max_hp_behind
 @onready var animation_player : AnimationPlayer = $root/anim_player
 @onready var animation_player_damage = $AnimationPlayer_Damage
 @onready var animation_player_heal = $AnimationPlayer_Heal
@@ -87,11 +90,14 @@ var effect_tween: Tween
 
 func _ready():
 	add_to_group("DepthEntity")
-	
 	current_hp_label.text = str(max_hp)
+	current_hp_label_behind.text = str(max_hp)
 	max_hp_label.text = str(max_hp)
+	max_hp_label_behind.text = str(max_hp)
 	hp_bar.max_value = max_hp
+	hp_bar_behind.max_value = max_hp
 	hp_bar.value = max_hp
+	hp_bar_behind.value = max_hp
 	generate_random_name()
 	state_machine.monster = self
 	
@@ -422,14 +428,18 @@ func modify_hp(amount, set_hp_amount = null):
 	else:
 		current_hp = clamp(current_hp + amount, 0, max_hp)
 	current_hp_label.text = str(current_hp)
+	current_hp_label_behind.text = str(current_hp)
 	hp_bar.value = current_hp
+	hp_bar_behind.value = current_hp
 	update_hp_color()
 
 
 func modify_max_hp(amount):
 	max_hp = clamp(max_hp + amount, 1, 1000)
 	max_hp_label.text = str(max_hp)
+	max_hp_label_behind.text = str(max_hp)
 	hp_bar.max_value = max_hp
+	hp_bar_behind.max_value = max_hp
 
 
 func hit_effect(crit: bool = false, shield_broken: bool = false) -> void:
@@ -505,9 +515,11 @@ func send_flying(attacker: Node) -> void:
 
 func update_hp_color():
 	if current_hp <= (max_hp / 3.0):
-		$HPBar.texture_progress = low_health_texture
+		hp_bar.texture_progress = low_health_texture
+		hp_bar_behind.texture_progress = low_health_texture
 	else:
-		$HPBar.texture_progress = health_texture
+		hp_bar.texture_progress = health_texture
+		hp_bar_behind.texture_progress = health_texture
 
 
 func move_name_upgrade():

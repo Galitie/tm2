@@ -9,9 +9,12 @@ func Enter():
 	monster.velocity = Vector2.ZERO
 	monster.current_hp = 0
 	monster.current_hp_label.text = "0"
+	monster.current_hp_label_behind.text = "0"
 	monster.hp_bar.value = monster.current_hp
+	monster.hp_bar_behind.value = monster.current_hp
 	monster.z_index = -10
-	monster.get_node("HPBar").visible = false
+	monster.hp_bar.visible = false
+	monster.hp_bar_behind.visible = false
 	monster.name_label.hide()
 	monster.aura.visible = false
 	monster.poisoned = false

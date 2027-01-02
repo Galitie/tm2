@@ -10,7 +10,8 @@ var arrival_speed: float = 800.0
 func Enter() -> void:
 	monster.velocity = Vector2()
 	monster.toggle_collisions(true)
-	monster.get_node("HPBar").visible = true
+	monster.hp_bar.visible = true
+	monster.hp_bar_behind.visible = true
 	monster.z_index = 1
 	monster.name_label.show()
 

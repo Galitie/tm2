@@ -36,6 +36,7 @@ func _physics_process(_delta: float) -> void:
 				audio_player.play()
 				button.grab_focus()
 			elif Controller.IsButtonJustPressed(player.controller_port, JOY_BUTTON_A):
+				button = button_array[current_position_in_menu]
 				if button.disabled:
 					error_audio_player.play()
 					return
